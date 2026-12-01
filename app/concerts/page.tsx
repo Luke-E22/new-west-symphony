@@ -44,8 +44,8 @@ export default function ConcertsPage() {
         <div className="container hero__banner-title">
           <h1 className="hero__title hero__title--md">Concerts</h1>
           <p className="hero__lead">
-            Six Masterpiece concerts a season, one community — live orchestral music
-            in Thousand Oaks and Camarillo, from your first night out to your favorite.
+            Six Masterpiece concerts a season, each played twice: Saturday night in
+            Thousand Oaks and Sunday afternoon in Camarillo.
           </p>
         </div>
       </section>
@@ -60,8 +60,8 @@ export default function ConcertsPage() {
               ♪
             </span>
             <p className="upsell__text">
-              Going to more than two concerts this season? A membership pays for itself.
-              Coming to all six? Subscribe and keep the same seats.
+              Members choose their own nights and pay $20 a seat. Subscribers keep the
+              same seats at all six concerts.
             </p>
             <div className="upsell__actions">
               <Button href="/membership" variant="gold" size="lg">

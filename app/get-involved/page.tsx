@@ -9,7 +9,7 @@ import { INVOLVED_ROUTES, INVOLVEMENT_LADDER } from "@/lib/data";
 export const metadata: Metadata = buildMetadata({
   title: "Get Involved",
   description:
-    "Volunteer, sponsor, audition, or join our board — there's a place for everyone in the New West Symphony community, at every level of commitment.",
+    "Volunteer, sponsor a concert, audition, or join the board of the New West Symphony.",
   path: "/get-involved",
 });
 
@@ -23,7 +23,7 @@ export default function GetInvolvedPage() {
             as="h1"
             eyebrow="Get involved"
             title="Help your symphony thrive"
-            subtitle="Every great symphony is built by the people around it. Whether you have an hour, a skill, or a seat at the table to offer, there's a way to be part of live music close to home."
+            subtitle="Volunteer in our office or at events, sponsor a concert, audition, or join the board."
           />
 
           <div className="featured-banner" style={{ marginTop: "var(--space-8)" }}>
@@ -41,8 +41,8 @@ export default function GetInvolvedPage() {
                 Join Our Board
               </h2>
               <p className="on-dark-muted" style={{ maxWidth: "52ch" }}>
-                Lend your judgment, your network, and your love of music to govern
-                the symphony and shape its future.
+                Bring your judgment and your network to the board that governs the
+                symphony.
               </p>
             </div>
             <Button href="/get-involved/board" variant="gold" size="lg">

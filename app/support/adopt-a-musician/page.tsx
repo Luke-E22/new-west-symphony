@@ -51,8 +51,8 @@ export default function AdoptAMusicianPage() {
             <hr className="hero__rule" />
             <h1 className="hero__title hero__title--md">Adopt a Musician</h1>
             <p className="hero__lead">
-              Connect with your favorite instrument or musician in the orchestra —
-              and keep the music playing across {SITE.serviceArea}.
+              Sponsor a chair in the orchestra for the season and get to know the
+              musician who plays it.
             </p>
             <div className="hero__actions">
               <Button
@@ -121,7 +121,7 @@ export default function AdoptAMusicianPage() {
             align="center"
             eyebrow="Adoption levels"
             title="Choose your chair"
-            subtitle="Adopt a musician today with a secure donation — pick the level that fits."
+            subtitle="Four levels, from a section musician at $1,500 to the concertmaster at $10,000."
           />
           <div className="grid grid-4 mt-6 adopt-levels">
             {ADOPTION_LEVELS.map((l) => (
@@ -156,8 +156,8 @@ export default function AdoptAMusicianPage() {
             onDark
             align="center"
             eyebrow="Questions?"
-            title="We'd love to make the introduction"
-            subtitle="For more information about adopting a musician, contact us directly."
+            title="Ask about adopting a musician"
+            subtitle="Patricia Jones, our Director of Special Projects, can answer your questions."
           />
           <p className="lead mt-6" style={{ color: "var(--text-on-dark)" }}>
             {CONTACT.name} ·{" "}

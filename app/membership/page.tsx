@@ -22,7 +22,7 @@ import {
 export const metadata: Metadata = buildMetadata({
   title: "Membership",
   description:
-    "Membership is the flexible way to hear it all: reserve seats at a flat $20 each, whenever you want them, at either venue. Not a fixed subscription, and not a donation.",
+    "Membership is the flexible way to hear it all: reserve seats at a flat $20 each, whenever you want them, at either venue. Five tiers from $200 a year.",
   path: "/membership",
 });
 
@@ -49,11 +49,9 @@ export default function MembershipPage() {
             <hr className="hero__rule" />
             <h1 className="hero__title">Your symphony, on your terms.</h1>
             <p className="hero__lead">
-              Reserve seats at a flat $20 each, whenever you want them, at either venue —
-              with member perks all year. Flexible access to the music you love, without a
-              fixed package.
+              Pick a tier, then reserve seats at $20 each for any Masterpiece concert, at
+              either venue. Your perks last all year.
             </p>
-            <p className="hero__clarifier">Not a fixed subscription. Not a donation.</p>
             <div className="hero__actions">
               <Button href="#memberTiers" variant="gold" size="lg" track="become_member_click" trackParams={{ location: "membership-hero" }}>
                 Become a Member
@@ -72,7 +70,7 @@ export default function MembershipPage() {
           <SectionHeading
             align="center"
             eyebrow="How it works"
-            title="Three simple steps"
+            title="Pick a tier, then reserve your seats"
           />
           <div className="steps-grid mt-6">
             {MEMBER_STEPS.map((step) => (
@@ -84,7 +82,7 @@ export default function MembershipPage() {
             ))}
           </div>
           <div className="reassure">
-            $20 a seat — the flat member price, every time.
+            Members pay $20 a seat at every Masterpiece concert.
           </div>
         </div>
       </section>

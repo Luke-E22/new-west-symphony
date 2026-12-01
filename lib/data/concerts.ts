@@ -216,7 +216,7 @@ const SEASON: SeasonEntry[] = [
       "Handel / Hayes — Too Hot to Handel: The Jazz-Gospel Messiah",
     ],
     blurb:
-      "A soul-stirring gospel Messiah that turns the holidays into a community celebration.",
+      "Handel's Messiah reworked as jazz and gospel, with the New West Symphony Chorus, soprano Alfreda Burke, and tenor Rodrick Dixon.",
     priceTiers: PRICE_TIERS,
   },
 

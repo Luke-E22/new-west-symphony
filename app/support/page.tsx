@@ -37,8 +37,7 @@ export default function SupportPage() {
               />
             </div>
             <p className="caption">
-              A young cellist in a New West Symphony education program — instruments
-              in young hands, made possible by donors.
+              A young cellist in a New West Symphony education program.
             </p>
           </div>
           <div className="legacy-card">
@@ -51,7 +50,7 @@ export default function SupportPage() {
             <p className="on-dark-muted lead mt-4">
               Ticket sales cover less than half of what it takes to put a professional
               orchestra on the stage and music in classrooms across {SITE.serviceArea}.
-              A charitable gift — separate from membership — closes the gap.
+              A charitable gift, separate from any membership, helps close that gap.
             </p>
             <div className="hero__actions">
               <Button href={EXTERNAL.donate} variant="gold" size="lg" track="donate_click" trackParams={{ location: "support-hero" }}>
@@ -103,9 +102,9 @@ export default function SupportPage() {
             )}
 
             <p className="muted mt-6">
-              There&rsquo;s a seat for you on our board, too.{" "}
+              You can also serve on our board.{" "}
               <Button href="/get-involved/board" variant="ghost" size="sm">
-                Lead
+                Join Our Board
               </Button>
             </p>
           </div>
@@ -120,8 +119,8 @@ export default function SupportPage() {
               ♪
             </span>
             <p className="upsell__text">
-              Individuals, businesses, and foundations make every season possible. See
-              who&rsquo;s behind the music, or become a sponsor yourself.
+              See the individuals, businesses, and foundations who sponsor the season, or
+              become a sponsor yourself.
             </p>
             <Button href="/support/sponsors" variant="ghost" size="lg">
               Our Sponsors
@@ -133,10 +132,6 @@ export default function SupportPage() {
       {/* 3 — Stewardship & trust */}
       <section className="section band-cream">
         <div className="container trust-band text-center">
-          <p className="pull-quote">
-            Every gift is stewarded with care — toward the music, the musicians, and the
-            students who carry it forward.
-          </p>
           <p className="trust-row">
             {SITE.legalName} · {SITE.nonprofitStatus} nonprofit · EIN {SITE.ein} · Gifts are
             tax-deductible as allowed by law.

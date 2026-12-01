@@ -29,7 +29,7 @@ export const TRUSTEE_DUTIES = [
   {
     k: "Give & Attend",
     t: "Show up, gladly",
-    b: "Make a personal gift that's meaningful to you, and be in the hall — your presence sets the tone.",
+    b: "Make a personal gift that's meaningful to you, and come to concerts.",
   },
   {
     k: "Advocate",
@@ -39,12 +39,12 @@ export const TRUSTEE_DUTIES = [
   {
     k: "Committee",
     t: "Lend a skill",
-    b: "Serve on one committee — finance, education, development, or governance — where you're strong.",
+    b: "Serve on one committee that fits your skills: finance, education, development, or governance.",
   },
   {
     k: "Commitment",
     t: "~6 meetings/yr",
-    b: "A board meeting roughly every other month, plus concerts. We're honest about the time up front.",
+    b: "A board meeting about every other month, plus concerts.",
   },
 ];
 
@@ -64,7 +64,7 @@ export const BOARD_SKILLS = [
 export const VISIT_PERKS = [
   {
     t: "Hear & Now Live",
-    b: "A free 30-minute talk for ticket holders, one hour before each performance — the music makes more sense, and it's more fun.",
+    b: "A free 30-minute talk about the evening's music for ticket holders, one hour before each performance.",
   },
   {
     t: "Intermission Insights",
@@ -72,11 +72,11 @@ export const VISIT_PERKS = [
   },
   {
     t: "Dine nearby",
-    b: "Both venues sit minutes from local restaurants. Make it a full evening out with friends.",
+    b: "Both venues are a few minutes from local restaurants.",
   },
   {
-    t: "Come early, stay easy",
-    b: "Doors open 60 minutes ahead. Grab a drink, find your seats, and settle in.",
+    t: "Come early",
+    b: "Doors open 60 minutes before each performance.",
   },
 ];
 
@@ -86,7 +86,7 @@ export const INVOLVED_ROUTES = [
     k: "Give time",
     name: "Volunteer",
     // Ushers are provided by the concert halls — don't offer ushering here.
-    desc: "Help in the NWS office, at street fairs and fundraising events, or with community outreach. Flexible, friendly, and fun.",
+    desc: "Help in the NWS office, at street fairs and fundraising events, or with community outreach.",
     cta: "Volunteer with us",
     href: "mailto:symphony@newwestsymphony.org?subject=Volunteering%20with%20New%20West%20Symphony",
   },

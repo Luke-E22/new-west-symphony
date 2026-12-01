@@ -17,7 +17,7 @@ export default function NotFound() {
           align="center"
           eyebrow="404 · Lost the thread"
           title="This page has left the stage."
-          subtitle="The page you're looking for may have moved in our recent refresh. Let's get you back to the music."
+          subtitle="We rebuilt our website, so some old addresses changed. Start with the concert calendar."
         />
         <div
           className="hero__actions"

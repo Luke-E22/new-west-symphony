@@ -103,7 +103,7 @@ export default function Footer() {
         {/* Col 4 — e-news */}
         <div className="footer-col">
           <h2 className="footer-col__title">Stay in the loop</h2>
-          <p>Season news, on-sale dates, and behind-the-scenes — a few times a year.</p>
+          <p>Season news and on-sale dates, a few times a year.</p>
           <ENewsSignup />
         </div>
       </div>

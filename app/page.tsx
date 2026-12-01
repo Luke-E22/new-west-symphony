@@ -66,8 +66,8 @@ export default function HomePage() {
                     <hr className="hero__rule" />
                     <p className="hero__title">The sound of California, close to home.</p>
                     <p className="hero__lead">
-                      Six Masterpiece concerts a year in Thousand Oaks and Camarillo — live
-                      orchestral music, and the people of {SITE.serviceArea} gathered to hear it.
+                      Six Masterpiece concerts a year in Thousand Oaks and Camarillo, for
+                      audiences from across {SITE.serviceArea}.
                     </p>
                     <div className="hero__actions">
                       <Button href="/concerts" variant="gold" size="lg">
@@ -104,9 +104,8 @@ export default function HomePage() {
                     <hr className="hero__rule" />
                     <p className="hero__title hero__title--md">Adopt a Musician</p>
                     <p className="hero__lead">
-                      Connect with your favorite instrument or musician in the orchestra —
-                      meet your musician, join private receptions, and keep the music
-                      playing.
+                      Sponsor a chair in the orchestra for the season and meet the musician
+                      who plays it at private rehearsal receptions.
                     </p>
                     <div className="hero__actions">
                       <Button
@@ -142,14 +141,14 @@ export default function HomePage() {
                 <div className="hero__scrim" />
                 <div className="container hero__inner">
                   <div className="hero__content">
-                    <div className="hero__eyebrow">Membership · Your Symphony, Your Choice</div>
+                    <div className="hero__eyebrow">Membership</div>
                     <hr className="hero__rule" />
                     <p className="hero__title hero__title--md">
-                      The most flexible way to hear it all
+                      Pick your nights, $20 a seat
                     </p>
                     <p className="hero__lead">
-                      Not a fixed subscription — reserve seats at a flat $20 each, whenever
-                      you want them, at either venue, with member perks all year.
+                      Members reserve seats at any Masterpiece concert, in Thousand Oaks or
+                      Camarillo, and get perks all year.
                     </p>
                     <div className="hero__actions">
                       <Button
@@ -181,9 +180,8 @@ export default function HomePage() {
             ♪
           </span>
           <p className="campaign-band__text">
-            <strong>Adopt a Musician.</strong> Connect with your favorite chair in the
-            orchestra — meet your musician, join private receptions, and keep the music
-            playing.
+            <strong>Adopt a Musician.</strong> Chairs start at $1,500, and you get to
+            know the musician who plays yours.
           </p>
           <span className="campaign-band__cta">Explore the campaign →</span>
         </div>
@@ -223,12 +221,12 @@ export default function HomePage() {
             <div className="feature-panel__body">
               <SectionHeading
                 onDark
-                eyebrow="Membership · Your Symphony, Your Choice"
+                eyebrow="Membership"
                 title="The most flexible way to hear it all"
               />
               <p className="on-dark-muted lead">
-                Not a fixed subscription. Reserve seats at a flat $20 each, whenever you
-                want them, at either venue — with member perks all year.
+                Members pay a yearly fee, then $20 a seat for the concerts they choose,
+                in Thousand Oaks or Camarillo. Perks last all year.
               </p>
               <div className="stat-row">
                 <div className="stat">
@@ -275,8 +273,8 @@ export default function HomePage() {
           <div>
             <SectionHeading
               eyebrow="In our community"
-              title="Music that belongs to everyone here"
-              subtitle="From a child's first concert to a free pre-show talk, we put live orchestral music within reach across the region."
+              title="Live music for students across the region"
+              subtitle="Symphonic Adventures gives elementary students a live concert, the Music Van brings instruments into classrooms, and the Laby Harmony Project teaches after school in Ventura's Westside."
             />
             <div className="chip-row mt-6">
               {EDUCATION_CHIPS.map((chip) => (
@@ -300,7 +298,7 @@ export default function HomePage() {
               />
             </div>
             <p className="caption">
-              Students of the Laby Harmony Project — putting instruments in young hands.
+              Students of the Laby Harmony Project.
             </p>
             <div className="stat-cards mt-6">
               {IMPACT_STATS.map((s) => (
@@ -323,8 +321,7 @@ export default function HomePage() {
               <div>
                 <SectionHeading
                   eyebrow="Get involved"
-                  title="There's a place for you here"
-                  subtitle="Every great symphony is built by its community — at every level of commitment."
+                  title="Four ways to take part"
                 />
                 <div className="chip-row mt-6">
                   {["Attend", "Give", "Volunteer", "Lead"].map((step, i, arr) => (
@@ -369,7 +366,7 @@ export default function HomePage() {
             onDark
             align="center"
             eyebrow="Your Symphony · Your Choice"
-            title="Keep live music thriving close to home"
+            title="Keep live music close to home"
             subtitle="Ticket sales cover less than half of what it takes. Your gift puts instruments in children's hands and the orchestra on the stage."
           />
           <div

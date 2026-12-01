@@ -79,24 +79,24 @@ export const MEMBER_STEPS = [
   {
     n: "01",
     t: "Choose your tier",
-    b: "Pick the membership that fits how you like to attend — from NextGen and Family to Platinum. Your tier sets your seating zone and how many seats you can reserve.",
+    b: "Pick the membership that fits how you like to attend, from NextGen and Family to Platinum. Your tier sets your seating zone and how many seats you can reserve.",
   },
   {
     n: "02",
     t: "Reserve seats at $20 each",
-    b: "Whenever you want to attend, reserve your seats for a flat $20 each — any Masterpiece concert, at either venue. No fixed dates, no subscription package.",
+    b: "Reserve seats for $20 each at any Masterpiece concert, at either venue. You choose the dates.",
   },
   {
     n: "03",
     t: "Enjoy member perks",
-    b: "A dedicated concierge, member-only events, local business perks, and discounts on extra tickets — all year long.",
+    b: "A dedicated concierge, member-only events, local business perks, and discounts on extra tickets, all year.",
   },
 ];
 
 export const MEMBER_BENEFITS = [
   {
     t: "Flexible seating",
-    b: "Reserve seats when you want them at $20 each — your zone scales with your tier.",
+    b: "Reserve seats when you want them at $20 each. Your tier sets your seating zone.",
   },
   {
     t: "Membership concierge",
@@ -112,7 +112,7 @@ export const MEMBER_BENEFITS = [
   },
   {
     t: "Discounts on extra tickets",
-    b: "Bringing friends? Save 10–15% on additional single tickets all season.",
+    b: "Save 10–15% on additional single tickets all season.",
   },
   {
     t: "Use it at either venue",
@@ -124,23 +124,23 @@ export const MEMBER_BENEFITS = [
 export const MEMBER_FAQS = [
   {
     q: "How does seat access work?",
-    a: "Once you're a member, you reserve seats at a flat $20 each whenever you'd like to attend a Masterpiece concert — up to your tier's seat count. Just contact your concierge or reserve online; there are no fixed performance dates tied to your membership.",
+    a: "Once you're a member, you reserve seats at $20 each for any Masterpiece concert you want to attend, up to your tier's seat count. Contact your concierge or reserve online. Your membership has no fixed performance dates.",
   },
   {
     q: "Do I get the same seats every time?",
-    a: "They aren't guaranteed. Only subscribers are guaranteed the same seats for every concert. Members who reserve early may be able to get the same seats, and the flexibility lets you move around the hall and hear the orchestra from different seats.",
+    a: "They aren't guaranteed. Only subscribers are guaranteed the same seats for every concert. Members who reserve early may get the same seats, or you can try a different part of the hall each time.",
   },
   {
     q: "Are the seats free?",
-    a: "No. Membership is an attend product, not a donation — your tier fee unlocks the right to reserve seats at the discounted $20 price. It's the flexible middle path between single tickets and a full subscription.",
+    a: "No. Your yearly tier fee lets you reserve seats at $20 each, up to your tier's limit.",
   },
   {
     q: "Do unused tickets roll over?",
-    a: "They don't. Your seat allotment is for the current membership year and resets when you renew. Most members find their tier matches how often they actually attend.",
+    a: "They don't. Your seat allotment is for the current membership year and resets when you renew.",
   },
   {
     q: "Is any of it tax-deductible?",
-    a: "Membership is a purchase of attendance value, so it is generally not tax-deductible. If you'd like to make a charitable gift, our Support page is the place for that — and it's fully deductible as allowed by law.",
+    a: "Membership pays for concert access, so it generally isn't tax-deductible. A gift through our Support page is deductible as allowed by law.",
   },
   {
     q: "Can I use my membership at both venues?",
@@ -148,7 +148,7 @@ export const MEMBER_FAQS = [
   },
   {
     q: "Can I upgrade my tier later?",
-    a: "Absolutely. You can move up a tier at any point in your membership year and simply pay the difference — your concierge will handle it.",
+    a: "Yes. Move up a tier any time during your membership year and pay the difference. Your concierge handles the change.",
   },
 ];
 

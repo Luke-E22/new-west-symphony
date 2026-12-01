@@ -92,11 +92,6 @@
   margin: var(--space-5) 0 0;
   max-width: 54ch;
 }
-.hero__clarifier {
-  font: 500 15px/1.5 var(--font-sans);
-  color: var(--nws-gold-bright);
-  margin-top: var(--space-3);
-}
 .hero__actions {
   display: flex;
   flex-wrap: wrap;

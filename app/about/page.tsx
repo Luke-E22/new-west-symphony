@@ -37,16 +37,15 @@ export default function AboutPage() {
           <div>
             <SectionHeading as="h1" eyebrow="About" title="Your orchestra, since 1995" />
             <p className="lead mt-6">
-              New West Symphony is the professional orchestra of {SITE.serviceArea} —
-              six Masterpiece concerts a year in Thousand Oaks and Camarillo, played by
-              musicians from across Southern California for the audiences who live here.
+              New West Symphony is the professional orchestra of {SITE.serviceArea}.
+              We play six Masterpiece concerts a year in Thousand Oaks and Camarillo,
+              with musicians from across Southern California, for the audiences who
+              live here.
             </p>
             <div className="prose mt-4">
               <p>
-                Founded in {SITE.founded}, we set out to make exceptional orchestral
-                music feel close to home — exceptional, and exceptionally close. That
-                mission still guides every season: keep the playing first-rate, keep the
-                seats within reach, and keep the music rooted in the community it serves.
+                Founded in {SITE.founded}, we set out to bring exceptional orchestral
+                music close to home, and that goal still shapes each season.
               </p>
               <p>
                 Beyond the concert hall, our education programs reach thousands of
@@ -127,7 +126,7 @@ export default function AboutPage() {
           <SectionHeading
             eyebrow="Leadership"
             title="Our Board of Directors"
-            subtitle="A volunteer board guides the symphony's stewardship, governance, and growth across the region."
+            subtitle="A volunteer board of directors governs the symphony."
           />
           <div className="mt-6">
             <BoardRoster />

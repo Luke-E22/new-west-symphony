@@ -34,7 +34,7 @@ export default function VisitPage() {
             as="h1"
             eyebrow="Visit"
             title="Plan your night out"
-            subtitle="Two welcoming community venues — one in Thousand Oaks, one in Camarillo — both with accessible seating and an easy walk to your seat."
+            subtitle="We play in two halls, one in Thousand Oaks and one in Camarillo. Both have accessible seating and parking on site."
           />
         </div>
       </section>
@@ -100,7 +100,7 @@ export default function VisitPage() {
         <div className="container split">
           <div>
             <SectionHeading
-              eyebrow="Enhance your experience"
+              eyebrow="Around the concert"
               title="Make a full evening of it"
             />
             <ul className="program-list mt-6">

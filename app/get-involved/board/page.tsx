@@ -13,7 +13,6 @@ import {
   TRUSTEE_DUTIES,
   BOARD_SKILLS,
   GOVERNANCE_CONTACT,
-  INVOLVEMENT_LADDER,
   BOARD_MEMBERS,
 } from "@/lib/data";
 
@@ -46,12 +45,12 @@ export default function BoardPage() {
             <div className="hero__eyebrow">Board service</div>
             <hr className="hero__rule" />
             <h1 className="hero__title hero__title--md">
-              Help lead your symphony&rsquo;s next chapter
+              Help lead your symphony
             </h1>
             <p className="hero__lead">
-              Our board of directors gives the New West Symphony its direction, its
-              stability, and its reach into the community. If you love this music
-              and want to help safeguard it, we&rsquo;d love to hear from you.
+              Our volunteer board of directors sets the New West Symphony&rsquo;s
+              direction and oversees its finances. If you love this music and want to
+              help lead it, we&rsquo;d like to hear from you.
             </p>
             <div className="hero__actions">
               <Button href="#eoi" variant="gold" size="lg">
@@ -69,20 +68,16 @@ export default function BoardPage() {
             <SectionHeading
               eyebrow="Board service"
               title="Why serve"
-              subtitle="A seat on the board is a chance to give back in a way few roles allow — shaping an institution that brings live orchestral music to thousands of neighbors every year."
+              subtitle="Directors help steer an orchestra that plays for thousands of people across the region each year."
             />
             <div className="prose mt-6">
               <p>
-                Directors are the stewards of the symphony&rsquo;s mission. You
-                help set strategy, safeguard the finances, and open doors across
-                the region — all in service of keeping the orchestra on the stage
-                and music in children&rsquo;s hands.
+                You help set strategy, oversee the finances, and open doors for the
+                symphony across the region.
               </p>
               <p>
-                You don&rsquo;t need to be a musician, and you don&rsquo;t need to
-                be wealthy. What matters is a genuine love for the music, a
-                willingness to advocate, and the time to show up. The rest we
-                learn together.
+                You need a love of this music and time for about six meetings a
+                year.
               </p>
             </div>
           </div>
@@ -98,8 +93,7 @@ export default function BoardPage() {
               />
             </div>
             <p className="caption">
-              The New West Symphony and chorus on stage — the music your service
-              helps sustain.
+              The New West Symphony and chorus on stage.
             </p>
           </div>
         </div>
@@ -111,7 +105,7 @@ export default function BoardPage() {
           <SectionHeading
             eyebrow="The role"
             title="What directors do"
-            subtitle="Four expectations, plainly stated. We believe the best boards are the ones that know what they signed up for."
+            subtitle="We ask four things of directors."
           />
           <div className="duties-grid mt-6">
             {TRUSTEE_DUTIES.map((duty) => (
@@ -122,45 +116,24 @@ export default function BoardPage() {
               </Card>
             ))}
           </div>
-          <p className="footnote mt-6">
-            We&rsquo;re honest about the commitment up front: roughly six meetings
-            a year, a personal gift that&rsquo;s meaningful to you, and your
-            presence in the hall. No surprises.
-          </p>
         </div>
       </section>
 
       {/* 4 — Who we're looking for */}
       <section className="section band-cream">
-        <div className="container split">
-          <div>
-            <SectionHeading
-              eyebrow="Fit"
-              title="Who we're looking for"
-              subtitle="A board is strongest when it reflects the community it serves. We welcome a range of skills, backgrounds, and perspectives."
-            />
-            <div className="chip-row mt-6">
-              {BOARD_SKILLS.map((skill) => (
-                <span className="chip" key={skill}>
-                  <SkillIcon skill={skill} />
-                  {skill}
-                </span>
-              ))}
-            </div>
-          </div>
-          <div>
-            <Card padding="var(--space-6)">
-              <div className="minilabel">From first concert to the board table</div>
-              <ol className="ladder" style={{ display: "grid", gridTemplateColumns: "1fr", gap: "var(--space-4)" }}>
-                {INVOLVEMENT_LADDER.map((step) => (
-                  <li key={step.n} className="ladder-step">
-                    <span className="ladder-step__n">{step.n}</span>
-                    <div className="ladder-step__t">{step.t}</div>
-                    <p className="ladder-step__b">{step.b}</p>
-                  </li>
-                ))}
-              </ol>
-            </Card>
+        <div className="container">
+          <SectionHeading
+            eyebrow="Fit"
+            title="Who we're looking for"
+            subtitle="We want directors with a range of skills and backgrounds from across the region."
+          />
+          <div className="chip-row mt-6">
+            {BOARD_SKILLS.map((skill) => (
+              <span className="chip" key={skill}>
+                <SkillIcon skill={skill} />
+                {skill}
+              </span>
+            ))}
           </div>
         </div>
       </section>
@@ -193,7 +166,7 @@ export default function BoardPage() {
               onDark
               eyebrow="Get in touch"
               title="Express your interest"
-              subtitle="Tell us a little about yourself and what draws you to the symphony. There's no formal application — this simply starts a conversation."
+              subtitle="Tell us about yourself and what draws you to the symphony. There's no formal application. Your note starts a conversation."
             />
             <div className="contact-card mt-6">
               <div className="minilabel">Your point of contact</div>

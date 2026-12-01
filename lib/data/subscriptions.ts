@@ -84,16 +84,16 @@ export const SUBSCRIPTION_BENEFITS = [
     b: "Your seats are yours at every concert and guaranteed when you renew, or take a priority upgrade.",
   },
   {
-    t: "Substantial savings",
-    b: "Save up to 20% off single-ticket pricing when you subscribe for the season.",
+    t: "Up to 20% off",
+    b: "Subscribers pay up to 20% less than single-ticket prices.",
   },
   {
     t: "Free ticket exchanges",
-    b: "Need to switch concert days? No problem, and no fee.",
+    b: "Switch concert days at no charge.",
   },
   {
     t: "Lost ticket replacement",
-    b: "Free replacements for lost or forgotten tickets, right up to performance time.",
+    b: "We replace lost or forgotten tickets for free, up to performance time.",
   },
   {
     t: "A seat upgrade each season",
@@ -101,7 +101,7 @@ export const SUBSCRIPTION_BENEFITS = [
   },
   {
     t: "Discounts for guests",
-    b: "Bringing someone along? Take 20% off additional seats.",
+    b: "Subscribers get 20% off additional seats.",
   },
 ];
 
@@ -173,7 +173,7 @@ export const SUBSCRIPTION_FAQS = [
   },
   {
     q: "What if I lose or forget my tickets?",
-    a: "We’ll replace them for free, right up to performance time.",
+    a: "We’ll replace them for free, up to performance time.",
   },
   {
     q: "Can I try sitting somewhere else?",

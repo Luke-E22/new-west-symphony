@@ -115,7 +115,7 @@ export default function EducationPage() {
               align="center"
               eyebrow="Make it possible"
               title="Your gift funds this"
-              subtitle="Tickets cover only part of what it takes. Every dollar you give puts an instrument in a child's hands and the orchestra in front of a classroom that has never heard one live."
+              subtitle="Your gift pays for instruments, teaching artists, and Music Van visits to local classrooms."
             />
             <div
               className="hero__actions"

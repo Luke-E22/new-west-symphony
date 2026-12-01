@@ -60,7 +60,7 @@ export const GIVING_PROGRAMS: GivingProgram[] = [
   {
     name: "The 30 Club",
     blurb:
-      "A monthly giving circle — $30 a month keeps music education thriving year-round.",
+      "A monthly giving circle: $30 a month supports music education all year.",
     href: "https://newwestsymphony.my.salesforce-sites.com/donate/?dfId=a0nPB00000EGOXlYAP",
   },
   {

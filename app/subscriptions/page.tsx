@@ -57,7 +57,6 @@ export default function SubscriptionsPage() {
               Subscribe once and sit in the same seats at all six Masterpiece concerts,
               with up to 20% off single-ticket prices.
             </p>
-            <p className="hero__clarifier">Not a membership. Not a donation.</p>
             <div className="hero__actions">
               <Button
                 href="#series"
@@ -79,7 +78,7 @@ export default function SubscriptionsPage() {
       {/* 2 — How it works */}
       <section className="section">
         <div className="container">
-          <SectionHeading align="center" eyebrow="How it works" title="Three simple steps" />
+          <SectionHeading align="center" eyebrow="How it works" title="Pick a series, then keep your seats" />
           <div className="steps-grid mt-6">
             {SUBSCRIPTION_STEPS.map((step) => (
               <Card accent key={step.n}>
@@ -168,8 +167,8 @@ export default function SubscriptionsPage() {
             ))}
           </div>
           <p className="footnote mt-6 text-center">
-            Program and artists are subject to change. Just want one night?{" "}
-            <Link href="/concerts">Browse the concerts</Link>.
+            Program and artists are subject to change. For a single night,{" "}
+            <Link href="/concerts">browse the concerts</Link>.
           </p>
         </div>
       </section>
@@ -299,7 +298,7 @@ export default function SubscriptionsPage() {
             onDark
             align="center"
             eyebrow="Subscriptions"
-            title="Same seats. All season."
+            title={`Subscribe to the ${SUBSCRIPTION_SEASON} season`}
           />
           <div
             className="hero__actions"
