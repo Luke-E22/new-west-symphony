@@ -109,7 +109,7 @@ export const PRIVACY_SECTIONS: PolicySection[] = [
       { kind: "h3", text: "Information automatically collected" },
       {
         kind: "inShort",
-        text: "Some information — such as your Internet Protocol (IP) address and/or browser and device characteristics — is collected automatically when you visit our Services.",
+        text: "Some information, such as your Internet Protocol (IP) address and/or browser and device characteristics, is collected automatically when you visit our Services.",
       },
       {
         kind: "p",
@@ -268,7 +268,7 @@ export const PRIVACY_SECTIONS: PolicySection[] = [
       },
       {
         kind: "p",
-        text: "Opting out of marketing and promotional communications: You can unsubscribe from our marketing and promotional communications at any time by clicking on the unsubscribe link in the emails that we send, or by contacting us using the details provided in the section “[HOW CAN YOU CONTACT US ABOUT THIS NOTICE?](#contact)” below. You will then be removed from the marketing lists. However, we may still communicate with you — for example, to send you service-related messages that are necessary for the administration and use of your account, to respond to service requests, or for other non-marketing purposes.",
+        text: "Opting out of marketing and promotional communications: You can unsubscribe from our marketing and promotional communications at any time by clicking on the unsubscribe link in the emails that we send, or by contacting us using the details provided in the section “[HOW CAN YOU CONTACT US ABOUT THIS NOTICE?](#contact)” below. You will then be removed from the marketing lists. However, we may still communicate with you, for example, to send you service-related messages that are necessary for the administration and use of your account, to respond to service requests, or for other non-marketing purposes.",
       },
       {
         kind: "p",

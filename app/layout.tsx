@@ -14,7 +14,7 @@ import { SITE } from "@/lib/config";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),
-  title: `${SITE.name} — ${SITE.tagline}`,
+  title: `${SITE.name} | ${SITE.tagline}`,
   description: SITE.description,
   applicationName: SITE.name,
   // Beta/staging deploys set SITE_NOINDEX=true → every page emits noindex.

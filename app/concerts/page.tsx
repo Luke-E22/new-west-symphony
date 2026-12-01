@@ -18,7 +18,7 @@ export const revalidate = 3600;
 export const metadata: Metadata = buildMetadata({
   title: "Concerts",
   description:
-    "Six Masterpiece concerts a season, performed live in Thousand Oaks and Camarillo — browse what's coming up and choose your night.",
+    "Six Masterpiece concerts a season, performed live in Thousand Oaks and Camarillo. Browse what's coming up and choose your night.",
   path: "/concerts",
 });
 

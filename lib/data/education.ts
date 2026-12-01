@@ -2,7 +2,7 @@ import type { EducationDetail } from "./types";
 
 /** Music Education overview (recreated from the live site, §education). */
 export const EDUCATION_OVERVIEW =
-  "New West Symphony works year-round to bring music education into the lives of young people across Ventura County and the Conejo Valley — from elementary school through college. Through interactive live performances and hands-on programs, we aim to inspire a lifelong passion for music, reaching thousands of students every year.";
+  "New West Symphony works year-round to bring music education into the lives of young people across Ventura County and the Conejo Valley, from elementary school through college. Through interactive live performances and hands-on programs, we aim to inspire a lifelong passion for music, reaching thousands of students every year.";
 
 /**
  * Detailed program write-ups + photos, recreated and summarized from the live
@@ -14,7 +14,7 @@ export const EDUCATION_DETAIL: EducationDetail[] = [
     name: "Symphonic Adventures",
     tagline: "In schools",
     summary: [
-      "Symphonic Adventures is our flagship education program — a live, 50-minute interactive concert for elementary students that gives many of them their very first experience of classical music. By introducing children to the orchestra, its conductor, and the elements of music, it sets out to spark a lifelong appreciation.",
+      "Symphonic Adventures is our flagship education program: a live, 50-minute interactive concert for elementary students that gives many of them their very first experience of classical music. By introducing children to the orchestra, its conductor, and the elements of music, it sets out to spark a lifelong appreciation.",
       "Led by GRAMMY-winning Music Director Michael Christie, the annual concert has been presented by New West Symphony for three decades, pairing beloved repertoire with guest artists, narration, and more.",
     ],
     photo: "/assets/photos/edu-symphonic.jpg",
@@ -25,7 +25,7 @@ export const EDUCATION_DETAIL: EducationDetail[] = [
     tagline: "After school",
     summary: [
       "The Laby Harmony Project provides tuition-free musical opportunity to children in underserved communities, currently serving more than 150 students in the heart of Ventura's Westside. It builds pathways to success through a multi-year continuum of rigorous after-school training, in partnership with students, families, and local supporters.",
-      "Thanks to generous donors and volunteers, the program now reaches over 150 students from eight schools with ten teaching artists — and a growing waiting list of children eager to join.",
+      "Thanks to generous donors and volunteers, the program now reaches over 150 students from eight schools with ten teaching artists, and it has a growing waiting list of children eager to join.",
     ],
     photo: "/assets/photos/edu-harmony.jpg",
   },
@@ -34,7 +34,7 @@ export const EDUCATION_DETAIL: EducationDetail[] = [
     name: "Music Van",
     tagline: "On the road",
     summary: [
-      "The Music Van is a nationally acclaimed “musical petting zoo” that brings orchestral instruments directly into 3rd–5th grade classrooms for a hands-on experience. Available to elementary schools all year, it has introduced thousands of students across the region to instruments from the string, brass, wind, and percussion families — and to the physics of musical sound.",
+      "The Music Van is a nationally acclaimed “musical petting zoo” that brings orchestral instruments directly into 3rd–5th grade classrooms for a hands-on experience. Available to elementary schools all year, it has introduced thousands of students across the region to instruments from the string, brass, wind, and percussion families, and to the physics of musical sound.",
       "School visits include a short training workshop for volunteers on the care and handling of the instruments. The Music Van is supported by the Rotary Club of Thousand Oaks, with the vehicle itself made possible by Swickard Auto Group and Signarama of Camarillo.",
     ],
     photo: "/assets/photos/music-van.jpg",
@@ -55,7 +55,7 @@ export const EDUCATION_DETAIL: EducationDetail[] = [
     tagline: "For everyone",
     summary: [
       "Intermission Insights opens up the question of what runs through a performer's mind standing before a full orchestra and a rapt audience. At each concert, Artistic and Music Director Michael Christie leads a relaxed 10-minute Q&A with the featured artists.",
-      "The conversations invite audience members in to learn more about the very human experience of making music in the moment — a free, welcoming addition to every concert.",
+      "The conversations invite audience members in to learn more about the very human experience of making music in the moment. It's a free, welcoming addition to every concert.",
     ],
     photo: "/assets/photos/edu-intermission.jpg",
   },

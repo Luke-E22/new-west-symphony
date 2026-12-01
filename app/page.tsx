@@ -18,7 +18,7 @@ import { calendarItems, upcomingConcerts, EDUCATION_CHIPS, IMPACT_STATS, SEASON_
 export const revalidate = 3600;
 
 export const metadata: Metadata = buildMetadata({
-  title: `${SITE.name} — ${SITE.tagline}`,
+  title: `${SITE.name} | ${SITE.tagline}`,
   description: SITE.description,
   path: "/",
   bareTitle: true,
@@ -36,7 +36,7 @@ export default function HomePage() {
           aria-hidden, so an h1 inside slide 1 would vanish from the
           accessibility tree whenever another slide is showing. */}
       <h1 className="sr-only">
-        {SITE.name} — the sound of California, close to home
+        {SITE.name}: the sound of California, close to home
       </h1>
       <HeroCarousel
         slides={[
@@ -173,7 +173,7 @@ export default function HomePage() {
       <Link
         href="/support/adopt-a-musician"
         className="campaign-band"
-        aria-label="Adopt a Musician — explore the campaign"
+        aria-label="Adopt a Musician: explore the campaign"
       >
         <div className="container campaign-band__inner">
           <span className="campaign-band__note" aria-hidden="true">

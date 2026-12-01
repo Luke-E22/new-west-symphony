@@ -9,7 +9,7 @@ import { EDUCATION_DETAIL, EDUCATION_OVERVIEW } from "@/lib/data";
 export const metadata: Metadata = buildMetadata({
   title: "Education",
   description:
-    "Music education at the New West Symphony — Symphonic Adventures, the Laby Harmony Project, the Music Van, the Quick Bowman Piano Competition, and Intermission Insights, reaching thousands of students a year.",
+    "Music education at the New West Symphony: Symphonic Adventures, the Laby Harmony Project, the Music Van, the Quick Bowman Piano Competition, and Intermission Insights, reaching thousands of students a year.",
   path: "/education",
 });
 
@@ -74,7 +74,7 @@ export default function EducationPage() {
           <div className="media-frame" key="media">
             <Image
               src={p.photo}
-              alt={`${p.name} — New West Symphony education`}
+              alt={`${p.name}, a New West Symphony education program`}
               fill
               sizes="(max-width: 960px) 100vw, 45vw"
               style={{ objectFit: "cover" }}

@@ -235,7 +235,7 @@ export default async function ConcertDetailPage({
               >
                 <Image
                   src={concert.poster}
-                  alt={`${concert.title} — New West Symphony concert poster`}
+                  alt={`${concert.title}, New West Symphony concert poster`}
                   fill
                   sizes="380px"
                   style={{ objectFit: "cover" }}
@@ -302,7 +302,7 @@ export default async function ConcertDetailPage({
                   </p>
                   {buys.length > 1 && (
                     <p className="buy-options__note">
-                      Each venue sells its own tickets — pick your date:
+                      Each venue sells its own tickets. Pick your date:
                     </p>
                   )}
                   <div className="buy-options">
@@ -328,7 +328,7 @@ export default async function ConcertDetailPage({
                   </div>
                   <p className="footnote mt-4" style={{ textAlign: "center" }}>
                     <a href={MEMBERSHIP_PURCHASE_URL} className="quiet-link">
-                      Members save up to 15% — join today
+                      Members save up to 15%. Join today.
                     </a>
                   </p>
                 </>

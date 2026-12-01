@@ -250,7 +250,7 @@ export default function Header() {
     <>
       <header className="site-header">
         <div className="container site-header__bar">
-        <Link href="/" className="brand-lockup" aria-label="New West Symphony — home">
+        <Link href="/" className="brand-lockup" aria-label="New West Symphony home">
           {/* Decorative: the link's aria-label + visible wordmark name the lockup,
               so an alt here would be redundant (axe image-redundant-alt). */}
           <Logo variant="mark" height={42} preload alt="" />

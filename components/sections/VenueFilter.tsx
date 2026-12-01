@@ -47,7 +47,7 @@ function PosterCard({
       <a href={`/concerts/${c.slug}`} className="poster-card__media">
         <Image
           src={c.poster}
-          alt={`${c.title} — New West Symphony concert poster`}
+          alt={`${c.title}, New West Symphony concert poster`}
           fill
           sizes="(max-width: 640px) 100vw, (max-width: 960px) 50vw, 380px"
           style={{ objectFit: "cover" }}

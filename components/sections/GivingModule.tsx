@@ -121,7 +121,7 @@ export default function GivingModule() {
               ${effectiveAmount.toLocaleString()}
               {suffix}
             </strong>{" "}
-            — {customActive ? "every bit keeps live music close to home." : selected?.impact}
+            {customActive ? "Every bit keeps live music close to home." : selected?.impact}
           </>
         ) : (
           "Choose an amount to see your impact."

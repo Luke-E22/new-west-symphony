@@ -20,7 +20,7 @@ import {
 
 export const metadata: Metadata = buildMetadata({
   title: "About",
-  description: `New West Symphony has been the professional orchestra of ${SITE.serviceArea} since ${SITE.founded} — led by Music Director Michael Christie, with a full orchestra, chorus, and staff serving the region.`,
+  description: `New West Symphony has been the professional orchestra of ${SITE.serviceArea} since ${SITE.founded}, led by Music Director Michael Christie, with a full orchestra, chorus, and staff serving the region.`,
   path: "/about",
 });
 

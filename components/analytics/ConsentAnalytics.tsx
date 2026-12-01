@@ -65,7 +65,7 @@ export default function ConsentAnalytics() {
         <div className="consent-banner" role="region" aria-label="Privacy choices">
           <p className="consent-banner__text">
             We use analytics cookies to understand how the site is used. Accept to
-            help us improve, or decline — your choice is remembered.{" "}
+            help us improve, or decline. We remember your choice.{" "}
             <a href="/privacy" className="consent-banner__link">
               Privacy policy
             </a>

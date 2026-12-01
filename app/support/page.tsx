@@ -11,7 +11,7 @@ import { GIVING_PROGRAMS } from "@/lib/data";
 export const metadata: Metadata = buildMetadata({
   title: "Support",
   description:
-    "Make a charitable gift to the New West Symphony — distinct from membership, fully tax-deductible, and the reason live orchestral music stays within reach across the region.",
+    "Make a charitable gift to the New West Symphony. Gifts are separate from membership and tax-deductible as allowed by law.",
   path: "/support",
 });
 

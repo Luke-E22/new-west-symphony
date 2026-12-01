@@ -35,7 +35,7 @@ export function buildMetadata({
   bareTitle = false,
   ogImage = OG_CARD,
 }: PageMetaInput): Metadata {
-  const fullTitle = bareTitle ? title : `${title} · ${SITE.name}`;
+  const fullTitle = bareTitle ? title : `${title} | ${SITE.name}`;
   const canonical = path === "/" ? "/" : path;
   const images = ogImage
     ? { images: [{ url: ogImage, width: 1200, height: 630, alt: title }] }

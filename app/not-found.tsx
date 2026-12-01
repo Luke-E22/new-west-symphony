@@ -3,7 +3,7 @@ import SectionHeading from "@/components/brand/SectionHeading";
 import Button from "@/components/core/Button";
 
 export const metadata: Metadata = {
-  title: "Page not found · New West Symphony",
+  title: "Page not found | New West Symphony",
   robots: { index: false },
 };
 

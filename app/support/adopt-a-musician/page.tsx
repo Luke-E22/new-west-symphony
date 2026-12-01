@@ -10,7 +10,7 @@ import { ADOPTION_LEVELS } from "@/lib/data";
 export const metadata: Metadata = buildMetadata({
   title: "Adopt-A-Musician",
   description:
-    "Adopt A Musician connects you with your favorite instrument or musician in the New West Symphony — meet your musician, join private receptions, and support the orchestra.",
+    "Adopt A Musician connects you with your favorite instrument or musician in the New West Symphony: meet your musician, join private receptions, and support the orchestra.",
   path: "/support/adopt-a-musician",
 });
 
@@ -25,7 +25,7 @@ const BENEFITS = [
   "Meet with your adopted musician",
   "Exclusive invitations to private rehearsal receptions",
   "Private events where you can mingle with and get to know your adopted musician",
-  "Recognition in the concert programs — and much more",
+  "Recognition in the concert programs, and much more",
 ];
 
 export default function AdoptAMusicianPage() {

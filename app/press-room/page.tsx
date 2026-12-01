@@ -7,7 +7,7 @@ import { PRESS_CONTACT, PRESS_ITEMS } from "@/lib/data";
 
 export const metadata: Metadata = buildMetadata({
   title: "Press Room",
-  description: `Press releases and news coverage from ${SITE.name} — season announcements, concert releases, and grant news for ${SITE.serviceArea}.`,
+  description: `Press releases and news coverage from ${SITE.name}: season announcements, concert releases, and grant news for ${SITE.serviceArea}.`,
   path: "/press-room",
 });
 

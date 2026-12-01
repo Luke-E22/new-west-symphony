@@ -10,7 +10,7 @@ import { VENUES, VISIT_PERKS } from "@/lib/data";
 export const metadata: Metadata = buildMetadata({
   title: "Visit",
   description:
-    "Plan your night out with the New West Symphony — two welcoming community venues in Thousand Oaks and Camarillo, with accessible seating and a free pre-concert talk.",
+    "Plan your night out with the New West Symphony: parking, accessible seating, and a free pre-concert talk at our halls in Thousand Oaks and Camarillo.",
   path: "/visit",
 });
 

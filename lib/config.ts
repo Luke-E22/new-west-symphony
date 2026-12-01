@@ -16,7 +16,7 @@ export const SITE = {
   tagline: "Your Symphony. Your Choice. The Sound of California.",
   taglineShort: "Exceptional music, exceptionally close.",
   description:
-    "New West Symphony is the professional orchestra of Ventura County and the Conejo Valley — six Masterpiece concerts a year across Thousand Oaks and Camarillo, plus music education reaching thousands of students.",
+    "New West Symphony is the professional orchestra of Ventura County and the Conejo Valley, with six Masterpiece concerts a year in Thousand Oaks and Camarillo and music education programs that reach thousands of students.",
   serviceArea: "Ventura County and the Conejo Valley",
   ein: "77-0406042",
   nonprofitStatus: "501(c)(3)",

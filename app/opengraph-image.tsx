@@ -3,7 +3,7 @@ import { SITE } from "@/lib/config";
 
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
-export const alt = `${SITE.name} — ${SITE.tagline}`;
+export const alt = `${SITE.name}: ${SITE.tagline}`;
 
 // Branded 1200×630 default OG card for every route without its own (§9).
 export default function Image() {
@@ -37,7 +37,7 @@ export default function Image() {
           Your Symphony. Your Choice.
         </div>
         <div style={{ color: "#E4E0EE", fontSize: 34, marginTop: 24 }}>
-          The Sound of California — live, close to home.
+          The Sound of California, live and close to home.
         </div>
       </div>
     ),

@@ -29,7 +29,7 @@ export async function submitBoardInterest(
 ): Promise<BoardFormState> {
   // Honeypot — real users never fill a hidden field. Pretend success.
   if ((formData.get("company") as string)?.trim()) {
-    return { ok: true, message: "Thank you — we'll be in touch." };
+    return { ok: true, message: "Thank you. We'll be in touch." };
   }
 
   const first = (formData.get("firstName") as string)?.trim() ?? "";
@@ -81,7 +81,7 @@ export async function submitBoardInterest(
       console.error("[board-interest] delivery failed:", err, lead);
       return {
         ok: false,
-        message: `Sorry — we couldn't submit your interest just now. Please email us at ${EXTERNAL.boardInterestEmail} and we'll be in touch.`,
+        message: `Sorry, we couldn't submit your interest just now. Please email us at ${EXTERNAL.boardInterestEmail} and we'll be in touch.`,
       };
     }
   }
@@ -93,6 +93,6 @@ export async function submitBoardInterest(
   );
   return {
     ok: false,
-    message: `Thanks, ${first}. Our online board intake isn't live yet — please email us at ${EXTERNAL.boardInterestEmail} so we can connect.`,
+    message: `Thanks, ${first}. Our online board intake isn't live yet. Please email us at ${EXTERNAL.boardInterestEmail} so we can connect.`,
   };
 }

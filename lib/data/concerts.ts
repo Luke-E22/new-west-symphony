@@ -53,10 +53,10 @@ const SEASON: SeasonEntry[] = [
     venuesLabel: "Thousand Oaks · Camarillo",
     conductor: "Conductor to be announced",
     guests: "Soloist to be announced",
-    program: "Rachmaninoff and Gershwin — full program to be confirmed.",
+    program: "Rachmaninoff and Gershwin (full program to be confirmed)",
     programList: [
-      "Rachmaninoff — orchestral work (TBC)",
-      "Gershwin — orchestral work (TBC)",
+      "Rachmaninoff: orchestral work (TBC)",
+      "Gershwin: orchestral work (TBC)",
     ],
     blurb:
       "The lush romanticism of Rachmaninoff meets the jazz-inflected American sound of Gershwin to open the new year.",
@@ -82,10 +82,10 @@ const SEASON: SeasonEntry[] = [
     conductor: "Conductor to be announced",
     guests: "Guest artists to be announced",
     program:
-      "Mozart paired with American voices — full program to be confirmed.",
+      "Mozart paired with American voices (full program to be confirmed)",
     programList: [
-      "Mozart — orchestral work (TBC)",
-      "American composers — works to be announced",
+      "Mozart: orchestral work (TBC)",
+      "American composers: works to be announced",
     ],
     blurb:
       "Mozart's clarity and grace share the stage with bold American voices in a program that bridges centuries.",
@@ -111,10 +111,10 @@ const SEASON: SeasonEntry[] = [
     conductor: "Conductor to be announced",
     guests: "Guest artists to be announced",
     program:
-      "Bernstein and Brahms with a blues current running through — full program to be confirmed.",
+      "Bernstein and Brahms with a blues current running through (full program to be confirmed)",
     programList: [
-      "Bernstein — orchestral work (TBC)",
-      "Brahms — orchestral work (TBC)",
+      "Bernstein: orchestral work (TBC)",
+      "Brahms: orchestral work (TBC)",
       "Blues-inflected works to be announced",
     ],
     blurb:
@@ -147,8 +147,8 @@ const SEASON: SeasonEntry[] = [
     guests: "Pacific Festival Ballet · Los Robles Children's Choir",
     program: "Copland: Appalachian Spring · Beethoven: Symphony No. 7",
     programList: [
-      "Copland — Appalachian Spring",
-      "Beethoven — Symphony No. 7",
+      "Copland: Appalachian Spring",
+      "Beethoven: Symphony No. 7",
     ],
     blurb:
       "American optimism meets Beethoven's most dance-driven symphony in a season-opening celebration of the nation's 250th.",
@@ -179,8 +179,8 @@ const SEASON: SeasonEntry[] = [
     guests: "Troupe Vertigo, aerial cirque",
     program: "Saint-Saëns, Khachaturian & cinematic favorites",
     programList: [
-      "Saint-Saëns — orchestral favorites",
-      "Khachaturian — Sabre Dance and more",
+      "Saint-Saëns: orchestral favorites",
+      "Khachaturian: Sabre Dance and more",
       "Cinematic favorites with aerial cirque",
     ],
     blurb:
@@ -213,7 +213,7 @@ const SEASON: SeasonEntry[] = [
       "NWS Chorus (Dr. Wyant Morton) · Alfreda Burke, soprano · Rodrick Dixon, tenor",
     program: "The jazz-gospel reinvention of Handel's Messiah",
     programList: [
-      "Handel / Hayes — Too Hot to Handel: The Jazz-Gospel Messiah",
+      "Handel / Hayes: Too Hot to Handel (The Jazz-Gospel Messiah)",
     ],
     blurb:
       "Handel's Messiah reworked as jazz and gospel, with the New West Symphony Chorus, soprano Alfreda Burke, and tenor Rodrick Dixon.",
@@ -255,16 +255,16 @@ const SEASON: SeasonEntry[] = [
     venuesLabel: "Thousand Oaks · Camarillo",
     conductor: "Michael Christie, conductor",
     program:
-      "Musical favorites of Tchaikovsky — 1812 Overture, The Nutcracker, Swan Lake & more",
+      "Musical favorites of Tchaikovsky: 1812 Overture, The Nutcracker, Swan Lake & more",
     programList: [
-      "Tchaikovsky — 1812 Overture",
-      "Tchaikovsky — Music from The Nutcracker & Swan Lake",
-      "Tchaikovsky — Violin Concerto in D Major: Allegro vivacissimo",
-      "Tchaikovsky — Souvenir de Florence: Allegro moderato",
-      "Tchaikovsky — Symphony No. 5 in E Minor, Op. 64: Finale",
+      "Tchaikovsky: 1812 Overture",
+      "Tchaikovsky: Music from The Nutcracker & Swan Lake",
+      "Tchaikovsky: Violin Concerto in D Major (Allegro vivacissimo)",
+      "Tchaikovsky: Souvenir de Florence (Allegro moderato)",
+      "Tchaikovsky: Symphony No. 5 in E Minor, Op. 64 (Finale)",
     ],
     blurb:
-      "Three ballets, five concertos, seven symphonies, ten operas — it's hard to pick a favorite. Michael Christie leads a grand tour through the popular works of one of music's most revered and prolific composers.",
+      "Three ballets, five concertos, seven symphonies, ten operas. It's hard to pick a favorite. Michael Christie leads a grand tour through the popular works of one of music's most revered and prolific composers.",
     priceTiers: PRICE_TIERS,
   },
   {
@@ -289,13 +289,13 @@ const SEASON: SeasonEntry[] = [
     guests: "Andrew von Oeyen, piano",
     program: "Chopin: Piano Concerto No. 2 · Beethoven: Symphony No. 2",
     programList: [
-      "Chopin — Piano Concerto No. 2 in F Minor, Op. 21",
-      "Bacewicz — Concerto for String Orchestra",
-      "Lutosławski — Six Children's Songs",
-      "Beethoven — Symphony No. 2 in D Major, Op. 36",
+      "Chopin: Piano Concerto No. 2 in F Minor, Op. 21",
+      "Bacewicz: Concerto for String Orchestra",
+      "Lutosławski: Six Children's Songs",
+      "Beethoven: Symphony No. 2 in D Major, Op. 36",
     ],
     blurb:
-      "Chopin's poetic Second Piano Concerto meets the early Beethoven symphony that spoke to his classical instincts — with internationally renowned, Malibu-based virtuoso Andrew von Oeyen at the piano and Polish masterworks in between.",
+      "Chopin's poetic Second Piano Concerto meets the early Beethoven symphony that spoke to his classical instincts, with internationally renowned, Malibu-based virtuoso Andrew von Oeyen at the piano and Polish masterworks in between.",
     priceTiers: PRICE_TIERS,
   },
   {
@@ -321,13 +321,13 @@ const SEASON: SeasonEntry[] = [
     program:
       "Rossini: The Barber of Seville & William Tell · Beethoven: “Ode to Joy”",
     programList: [
-      "Rossini — Overture to The Barber of Seville",
-      "Rossini — Scenes from The Barber of Seville",
-      "Rossini — Overture to William Tell",
-      "Beethoven — Symphony No. 9 in D Minor, Op. 125, IV: “Ode to Joy”",
+      "Rossini: Overture to The Barber of Seville",
+      "Rossini: Scenes from The Barber of Seville",
+      "Rossini: Overture to William Tell",
+      "Beethoven: Symphony No. 9 in D Minor, Op. 125, IV (“Ode to Joy”)",
     ],
     blurb:
-      "Two musical titans who admired each other from very different lives — one feted in grand palaces, the other working away in a leaking attic. Rossini's pinnacle overtures beside the immortal “Ode to Joy” finale of Beethoven's Ninth.",
+      "Two musical titans who admired each other from very different lives: one feted in grand palaces, the other working away in a leaking attic. Rossini's pinnacle overtures beside the immortal “Ode to Joy” finale of Beethoven's Ninth.",
     priceTiers: PRICE_TIERS,
   },
   {
@@ -351,10 +351,10 @@ const SEASON: SeasonEntry[] = [
     conductor: "Michael Christie, conductor",
     program: "John Williams' music from all nine episodes of the Skywalker saga",
     programList: [
-      "Williams — Music from The Phantom Menace, Attack of the Clones, Revenge of the Sith, A New Hope, The Empire Strikes Back, Return of the Jedi, The Force Awakens, The Last Jedi, and The Rise of Skywalker",
+      "Williams: Music from The Phantom Menace, Attack of the Clones, Revenge of the Sith, A New Hope, The Empire Strikes Back, Return of the Jedi, The Force Awakens, The Last Jedi, and The Rise of Skywalker",
     ],
     blurb:
-      "It's hard to believe Star Wars premiered 50 years ago in 1977 — relive all nine episodes of the Skywalker saga in two hours of John Williams' Academy Award, BAFTA, Golden Globe, Grammy, and Saturn award-winning scores.",
+      "It's hard to believe Star Wars premiered 50 years ago in 1977. Relive all nine episodes of the Skywalker saga in two hours of John Williams' Academy Award, BAFTA, Golden Globe, Grammy, and Saturn award-winning scores.",
     priceTiers: PRICE_TIERS,
   },
   {
@@ -380,13 +380,13 @@ const SEASON: SeasonEntry[] = [
     guests: "Joachim Horsley, piano",
     program: "Horsley: Beethoven in Havana · Beethoven: Symphony No. 7",
     programList: [
-      "Key / Smith — The Star-Spangled Banner",
-      "Wendel — Armed Forces March",
-      "Horsley — Beethoven in Havana",
-      "Beethoven — Symphony No. 7 in A Major, Op. 92",
+      "Key / Smith: The Star-Spangled Banner",
+      "Wendel: Armed Forces March",
+      "Horsley: Beethoven in Havana",
+      "Beethoven: Symphony No. 7 in A Major, Op. 92",
     ],
     blurb:
-      "Beethoven's joyful Seventh Symphony and a tribute to American military veterans — with Latin Grammy-nominated composer-pianist Joachim Horsley bringing Classical and Afro-Caribbean cultures together with utter delight.",
+      "Beethoven's joyful Seventh Symphony and a tribute to American military veterans, with Latin Grammy-nominated composer-pianist Joachim Horsley bringing Classical and Afro-Caribbean cultures together with utter delight.",
     priceTiers: PRICE_TIERS,
   },
   {
@@ -409,13 +409,13 @@ const SEASON: SeasonEntry[] = [
     venuesLabel: "Thousand Oaks · Camarillo",
     conductor: "Michael Christie, conductor",
     guests: "New West Symphony Chorus · Los Robles Children's Choir",
-    program: "Winter Spectacular — symphonic favorites meet holiday spirit",
+    program: "Winter Spectacular: symphonic favorites meet holiday spirit",
     programList: [
       "Winter-inspired symphonic favorites and holiday classics",
       "Featuring the New West Symphony Chorus and Los Robles Children's Choir",
     ],
     blurb:
-      "An annual New West Symphony holiday favorite — winter-inspired symphonic favorites meet holiday spirit in a program to launch the season, featuring the New West Symphony Chorus and Los Robles Children's Choir.",
+      "An annual New West Symphony holiday favorite: winter-inspired symphonic favorites meet holiday spirit in a program to launch the season, featuring the New West Symphony Chorus and Los Robles Children's Choir.",
     priceTiers: PRICE_TIERS,
   },
 ];
