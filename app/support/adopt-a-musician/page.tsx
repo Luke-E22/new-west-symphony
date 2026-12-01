@@ -144,7 +144,8 @@ export default function AdoptAMusicianPage() {
           </div>
           <p className="footnote mt-4" style={{ textAlign: "center" }}>
             Adoptions are processed as secure, tax-deductible donations. {SITE.legalName}{" "}
-            · {SITE.nonprofitStatus} nonprofit · EIN {SITE.ein}.
+            · {SITE.nonprofitStatus} nonprofit ·{" "}
+            <span style={{ whiteSpace: "nowrap" }}>EIN {SITE.ein}</span>.
           </p>
         </div>
       </section>

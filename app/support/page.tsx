@@ -130,10 +130,11 @@ export default function SupportPage() {
       </section>
 
       {/* 3 — Stewardship & trust */}
-      <section className="section band-cream">
+      <section className="section-tight band-cream">
         <div className="container trust-band text-center">
           <p className="trust-row">
-            {SITE.legalName} · {SITE.nonprofitStatus} nonprofit · EIN {SITE.ein} · Gifts are
+            {SITE.legalName} · {SITE.nonprofitStatus} nonprofit ·{" "}
+            <span style={{ whiteSpace: "nowrap" }}>EIN {SITE.ein}</span> · Gifts are
             tax-deductible as allowed by law.
           </p>
         </div>
