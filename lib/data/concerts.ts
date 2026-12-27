@@ -26,13 +26,9 @@ export const PRICE_TIERS: PriceTier[] = [
  * confirmation from the program book (§8a). Concerts 4–6 keep their confirmed
  * details. All photography is placeholder (§Assets) — swap for real imagery.
  */
-/** A concert's poster is derived from its slug unless it names one (the 2027
- *  placeholders share one "artwork to come" card). */
+/** A concert's poster is derived from its slug unless it names one, e.g. a
+ *  shared "artwork to come" card (poster-tba-2027.jpg) before official art arrives. */
 type SeasonEntry = Omit<Concert, "poster"> & { poster?: string };
-
-/* Shared "artwork to come" poster for the 2027 season — swap per concert once
-   NWS supplies the official art. */
-const TBA_POSTER_2027 = "/assets/concerts/poster-tba-2027.jpg";
 
 const SEASON: SeasonEntry[] = [
   {
@@ -230,8 +226,8 @@ const SEASON: SeasonEntry[] = [
    * November weekend straddles the change: Sat is PDT, Sun is PST.
    *
    * Single tickets went on sale in December 2026: each ticketUrls pair is from
-   * newwestsymphony.org/2027-masterpiece-series (read 2026-12-26). Official 2027
-   * artwork is pending, so all six share the TBA poster. The renewal sheet lists the
+   * newwestsymphony.org/2027-masterpiece-series (read 2026-12-26). Each concert has
+   * its official 2027 poster at poster-<slug>.jpg. The renewal sheet lists the
    * Tchaikovsky Violin Concerto as "Op. 64" — that opus is the Fifth Symphony's
    * and the concerto is Op. 35, so the opus is omitted here rather than
    * reproducing the typo.
@@ -243,7 +239,6 @@ const SEASON: SeasonEntry[] = [
     tag: "Masterpiece",
     season: 2027,
     image: "/assets/photos/orchestra-performance.jpg",
-    poster: TBA_POSTER_2027,
     ticketUrls: {
       to: "https://www.ticketmaster.com/event/0B006582A802257D",
       cam: "https://newwestsymphony.my.salesforce-sites.com/ticket/#/instances/a0FPB000003zmSb2AI",
@@ -278,7 +273,6 @@ const SEASON: SeasonEntry[] = [
     tag: "Masterpiece",
     season: 2027,
     image: "/assets/photos/orchestra-performance.jpg",
-    poster: TBA_POSTER_2027,
     ticketUrls: {
       to: "https://www.ticketmaster.com/event/0B006582A8062585",
       cam: "https://newwestsymphony.my.salesforce-sites.com/ticket/#/instances/a0FPB0000040Pov2AE",
@@ -312,7 +306,6 @@ const SEASON: SeasonEntry[] = [
     tag: "Masterpiece",
     season: 2027,
     image: "/assets/photos/orchestra-performance.jpg",
-    poster: TBA_POSTER_2027,
     ticketUrls: {
       to: "https://www.ticketmaster.com/event/0B006582A8082587",
       cam: "https://newwestsymphony.my.salesforce-sites.com/ticket/#/instances/a0FPB0000040bzl2AA",
@@ -347,7 +340,6 @@ const SEASON: SeasonEntry[] = [
     tag: "Masterpiece",
     season: 2027,
     image: "/assets/photos/orchestra-performance.jpg",
-    poster: TBA_POSTER_2027,
     ticketUrls: {
       to: "https://www.ticketmaster.com/event/0B006582A80A258A",
       cam: "https://newwestsymphony.my.salesforce-sites.com/ticket/#/instances/a0FPB0000040cCf2AI",
@@ -377,7 +369,6 @@ const SEASON: SeasonEntry[] = [
     tag: "Masterpiece",
     season: 2027,
     image: "/assets/photos/orchestra-performance.jpg",
-    poster: TBA_POSTER_2027,
     ticketUrls: {
       to: "https://www.ticketmaster.com/event/0B006582A80C258C",
       cam: "https://newwestsymphony.my.salesforce-sites.com/ticket/#/instances/a0FPB0000040cSn2AI",
@@ -412,7 +403,6 @@ const SEASON: SeasonEntry[] = [
     tag: "Holiday",
     season: 2027,
     image: "/assets/photos/orchestra-performance.jpg",
-    poster: TBA_POSTER_2027,
     ticketUrls: {
       to: "https://www.ticketmaster.com/event/0B006582A80F2593",
       cam: "https://newwestsymphony.my.salesforce-sites.com/ticket/#/instances/a0FPB0000040grN2AQ",
