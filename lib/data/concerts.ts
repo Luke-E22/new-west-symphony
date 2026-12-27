@@ -229,8 +229,9 @@ const SEASON: SeasonEntry[] = [
    * Offsets follow US Pacific DST in 2027 (starts Mar 14, ends Nov 7) — the
    * November weekend straddles the change: Sat is PDT, Sun is PST.
    *
-   * Tickets are not on sale yet (ticketsComingSoon); official 2027 artwork is
-   * pending, so all six share the TBA poster. The renewal sheet lists the
+   * Single tickets went on sale in December 2026: each ticketUrls pair is from
+   * newwestsymphony.org/2027-masterpiece-series (read 2026-12-26). Official 2027
+   * artwork is pending, so all six share the TBA poster. The renewal sheet lists the
    * Tchaikovsky Violin Concerto as "Op. 64" — that opus is the Fifth Symphony's
    * and the concerto is Op. 35, so the opus is omitted here rather than
    * reproducing the typo.
@@ -243,7 +244,10 @@ const SEASON: SeasonEntry[] = [
     season: 2027,
     image: "/assets/photos/orchestra-performance.jpg",
     poster: TBA_POSTER_2027,
-    ticketsComingSoon: true,
+    ticketUrls: {
+      to: "https://www.ticketmaster.com/event/0B006582A802257D",
+      cam: "https://newwestsymphony.my.salesforce-sites.com/ticket/#/instances/a0FPB000003zmSb2AI",
+    },
     dateLabel: "Jan 30 & 31, 2027",
     railDate: { month: "JAN", day: "30", weekday: "Sat" },
     timeLabel: "Sat 7 PM · Sun 3 PM",
@@ -275,7 +279,10 @@ const SEASON: SeasonEntry[] = [
     season: 2027,
     image: "/assets/photos/orchestra-performance.jpg",
     poster: TBA_POSTER_2027,
-    ticketsComingSoon: true,
+    ticketUrls: {
+      to: "https://www.ticketmaster.com/event/0B006582A8062585",
+      cam: "https://newwestsymphony.my.salesforce-sites.com/ticket/#/instances/a0FPB0000040Pov2AE",
+    },
     dateLabel: "Mar 6 & 7, 2027",
     railDate: { month: "MAR", day: "6", weekday: "Sat" },
     timeLabel: "Sat 7 PM · Sun 3 PM",
@@ -306,7 +313,10 @@ const SEASON: SeasonEntry[] = [
     season: 2027,
     image: "/assets/photos/orchestra-performance.jpg",
     poster: TBA_POSTER_2027,
-    ticketsComingSoon: true,
+    ticketUrls: {
+      to: "https://www.ticketmaster.com/event/0B006582A8082587",
+      cam: "https://newwestsymphony.my.salesforce-sites.com/ticket/#/instances/a0FPB0000040bzl2AA",
+    },
     dateLabel: "Apr 10 & 11, 2027",
     railDate: { month: "APR", day: "10", weekday: "Sat" },
     timeLabel: "Sat 7 PM · Sun 3 PM",
@@ -338,7 +348,10 @@ const SEASON: SeasonEntry[] = [
     season: 2027,
     image: "/assets/photos/orchestra-performance.jpg",
     poster: TBA_POSTER_2027,
-    ticketsComingSoon: true,
+    ticketUrls: {
+      to: "https://www.ticketmaster.com/event/0B006582A80A258A",
+      cam: "https://newwestsymphony.my.salesforce-sites.com/ticket/#/instances/a0FPB0000040cCf2AI",
+    },
     dateLabel: "Oct 9 & 10, 2027",
     railDate: { month: "OCT", day: "9", weekday: "Sat" },
     timeLabel: "Sat 7 PM · Sun 3 PM",
@@ -365,7 +378,10 @@ const SEASON: SeasonEntry[] = [
     season: 2027,
     image: "/assets/photos/orchestra-performance.jpg",
     poster: TBA_POSTER_2027,
-    ticketsComingSoon: true,
+    ticketUrls: {
+      to: "https://www.ticketmaster.com/event/0B006582A80C258C",
+      cam: "https://newwestsymphony.my.salesforce-sites.com/ticket/#/instances/a0FPB0000040cSn2AI",
+    },
     dateLabel: "Nov 6 & 7, 2027",
     railDate: { month: "NOV", day: "6", weekday: "Sat" },
     timeLabel: "Sat 7 PM · Sun 3 PM",
@@ -397,7 +413,10 @@ const SEASON: SeasonEntry[] = [
     season: 2027,
     image: "/assets/photos/orchestra-performance.jpg",
     poster: TBA_POSTER_2027,
-    ticketsComingSoon: true,
+    ticketUrls: {
+      to: "https://www.ticketmaster.com/event/0B006582A80F2593",
+      cam: "https://newwestsymphony.my.salesforce-sites.com/ticket/#/instances/a0FPB0000040grN2AQ",
+    },
     dateLabel: "Dec 4 & 5, 2027",
     railDate: { month: "DEC", day: "4", weekday: "Sat" },
     timeLabel: "Sat 7 PM · Sun 3 PM",

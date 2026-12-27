@@ -11,8 +11,8 @@ import { VENUES } from "./venues";
  * concert. NWS's own line: "Only subscribers are guaranteed the same seats for
  * every concert."
  *
- * Benefits and the 20% figure are the published 2026 terms from
- * newwestsymphony.org/2026-masterpiece-series. TODO(NWS): confirm for 2027.
+ * Benefits and the 20% figure match the published 2027 terms on
+ * newwestsymphony.org/2027-masterpiece-series (checked 2026-12-26).
  */
 
 export interface SubscriptionSeries {

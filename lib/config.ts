@@ -75,16 +75,25 @@ export interface SubscriptionPurchase {
 /**
  * Where each venue's season subscription is sold. Leave a venue out until its
  * series is on sale: the page then shows "opening soon" and the Ticket Office
- * number. Thousand Oaks sells through Ticketmaster's plan list, Camarillo through
- * a Salesforce series event (the 2026 series was .../ticket/#/events/a0SPB000001qLe52AE):
+ * number. Thousand Oaks sells through a Ticketmaster package page, Camarillo
+ * through a Salesforce series event. Replace both when SUBSCRIPTION_SEASON
+ * advances; add a `note` if a link lands on a list where the buyer must pick
+ * the season.
  *
- *   to: { href: "https://am.ticketmaster.com/thousandoaks/buy",
- *         note: "On Ticketmaster, choose New West Symphony 2027 Season." },
- *   cam: { href: "https://newwestsymphony.my.salesforce-sites.com/ticket/#/events/<id>" },
- *
- * TODO(NWS): add both when the 2027 series go on sale.
+ * 2027 links are the "Purchase a Season Concert Package" buttons on
+ * newwestsymphony.org/2027-masterpiece-series (read 2026-12-26).
  */
-export const SUBSCRIPTION_PURCHASE: Partial<Record<VenueKey, SubscriptionPurchase>> = {};
+export const SUBSCRIPTION_PURCHASE: Partial<Record<VenueKey, SubscriptionPurchase>> = {
+  // Both links open a short list of plans, so each note names the one to pick.
+  to: {
+    href: "https://am.ticketmaster.com/thousandoaks/buy?id=8230309e-8bb7-445d-847d-50c1f9dea56c",
+    note: "On Ticketmaster, choose New West Symphony 2027 Season.",
+  },
+  cam: {
+    href: "https://newwestsymphony.my.salesforce-sites.com/ticket/#/events/a0SPB000003xpj72AA",
+    note: "Choose Masterpiece Series CAM 6 concerts.",
+  },
+};
 
 /** External ticketing & giving providers (the site links out; it sells nothing). */
 export const EXTERNAL = {

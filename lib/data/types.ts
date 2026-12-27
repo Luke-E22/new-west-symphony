@@ -64,11 +64,11 @@ export interface Concert {
   priceTiers: PriceTier[];
   /** Real per-concert ticketing URLs, keyed by venue — Thousand Oaks
    *  (Ticketmaster) and Camarillo (Salesforce) sell separately, so a concert
-   *  carries one per venue (audit M1, resolved Aug 2026 for the on-sale 2026
-   *  concerts). Add each 2027 concert's links when its tickets go on sale.
+   *  carries one per venue (audit M1, resolved Aug 2026 for the 2026 concerts
+   *  and Dec 2026 for 2027). Add a new season's links when its tickets go on sale.
    *  Use ticketLinks(concert) to resolve; unset venues fall back per venue. */
   ticketUrls?: Partial<Record<VenueKey, string>>;
-  /** True while single tickets are not yet on sale (the 2027 placeholders):
+  /** True while a concert's single tickets are not yet on sale:
    *  every buy surface shows "Tickets coming soon" instead of buy buttons.
    *  Remove when the concert's tickets go on sale (usually with ticketUrls). */
   ticketsComingSoon?: boolean;
