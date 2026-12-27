@@ -207,6 +207,7 @@ export default function HomePage() {
                 time={item.when}
                 venue={item.where}
                 href={item.href}
+                poster={item.poster}
                 ctaLabel={item.ctaLabel}
               />
             ))}

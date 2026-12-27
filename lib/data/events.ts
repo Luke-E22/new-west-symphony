@@ -264,6 +264,8 @@ export interface CalendarItem {
   where: string;
   href: string;
   ctaLabel: string;
+  /** Concert poster. Fundraisers and community events have none. */
+  poster?: string;
   start: number;
 }
 
@@ -278,6 +280,7 @@ function concertItem(c: Concert): CalendarItem {
     where: c.venuesLabel,
     href: `/concerts/${c.slug}`,
     ctaLabel: c.ticketsComingSoon ? "Tickets coming soon" : "Buy Tickets",
+    poster: c.poster,
     start: new Date(c.performances[0].startDate).getTime(),
   };
 }
