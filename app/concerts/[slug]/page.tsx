@@ -77,13 +77,27 @@ export default async function ConcertDetailPage({
   // Upcoming concerts always have artists and a works list worth opening; a
   // past one only earns the link if its program or notes were posted.
   const showProgram = !isPast || hasProgramDocs(concert.slug);
+  // On sale: the ticket panel leads with the theatres and rises into the hero.
+  const onSale = !isPast && !concert.ticketsComingSoon;
+
+  const poster = (
+    <div className="ticket-panel__poster">
+      <Image
+        src={concert.poster}
+        alt={`${concert.title}, New West Symphony concert poster`}
+        fill
+        sizes="380px"
+        style={{ objectFit: "cover" }}
+      />
+    </div>
+  );
 
   return (
     <>
       <JsonLd data={concertJsonLd(concert)} />
 
       {/* Hero */}
-      <section className="hero hero--sm">
+      <section className={onSale ? "hero hero--sm hero--tickets" : "hero hero--sm"}>
         <div className="hero__media">
           <Image
             src="/assets/photos/orchestra-performance.jpg"
@@ -222,25 +236,15 @@ export default async function ConcertDetailPage({
 
           {/* Right — sticky ticket panel (desktop). A div, not <aside>: a
               complementary landmark must be top-level, not nested in <main>. */}
-          <div className="ticket-panel detail-ticket-desktop">
+          <div
+            className={
+              onSale
+                ? "ticket-panel ticket-panel--raised detail-ticket-desktop"
+                : "ticket-panel detail-ticket-desktop"
+            }
+          >
             <Card accent padding="var(--space-6)">
-              <div
-                style={{
-                  position: "relative",
-                  aspectRatio: "1 / 1",
-                  borderRadius: "var(--radius-md)",
-                  overflow: "hidden",
-                  marginBottom: "var(--space-5)",
-                }}
-              >
-                <Image
-                  src={concert.poster}
-                  alt={`${concert.title}, New West Symphony concert poster`}
-                  fill
-                  sizes="380px"
-                  style={{ objectFit: "cover" }}
-                />
-              </div>
+              {!onSale && poster}
               {isPast ? (
                 <>
                   <h2 style={{ font: "var(--type-h2)", color: "var(--text-strong)", margin: 0 }}>
@@ -284,28 +288,9 @@ export default async function ConcertDetailPage({
                 <>
                   <div className="info-cell__label">Tickets from ${lowest}</div>
                   <h2 style={{ font: "var(--type-h2)", color: "var(--text-strong)", margin: "var(--space-2) 0 0" }}>
-                    Choose your seats
+                    {buys.length > 1 ? "Choose your theatre" : "Choose your seats"}
                   </h2>
-                  {/* Seating tiers are real categories; per-season single-ticket
-                      prices are unconfirmed (audit H7), so we show the tiers and
-                      a "from" anchor but not hard per-tier prices. */}
-                  <ul className="price-list">
-                    {concert.priceTiers.map((t) => (
-                      <li key={t.tier}>
-                        <span>{t.tier}</span>
-                      </li>
-                    ))}
-                  </ul>
-                  <p className="footnote">
-                    Seating tiers are representative; {concert.season} single-ticket
-                    prices are subject to change.
-                  </p>
-                  {buys.length > 1 && (
-                    <p className="buy-options__note">
-                      Each venue sells its own tickets. Pick your date:
-                    </p>
-                  )}
-                  <div className="buy-options">
+                  <div className="buy-options mt-4">
                     {buys.map((buy) => (
                       <div className="buy-option" key={buy.venueKey}>
                         <Button
@@ -326,6 +311,21 @@ export default async function ConcertDetailPage({
                       </div>
                     ))}
                   </div>
+                  {poster}
+                  {/* Seating tiers are real categories; per-season single-ticket
+                      prices are unconfirmed (audit H7), so we show the tiers and
+                      a "from" anchor but not hard per-tier prices. */}
+                  <ul className="price-list">
+                    {concert.priceTiers.map((t) => (
+                      <li key={t.tier}>
+                        <span>{t.tier}</span>
+                      </li>
+                    ))}
+                  </ul>
+                  <p className="footnote">
+                    Seating tiers are representative; {concert.season} single-ticket
+                    prices are subject to change.
+                  </p>
                   <p className="footnote mt-4" style={{ textAlign: "center" }}>
                     <a href={MEMBERSHIP_PURCHASE_URL} className="quiet-link">
                       Members save up to 15%. Join today.
@@ -375,7 +375,7 @@ export default async function ConcertDetailPage({
           <div className="buy-bar">
             <span className="buy-bar__price">
               Tickets from ${lowest}
-              {buys.length > 1 && <span className="buy-bar__hint"> · choose a venue</span>}
+              {buys.length > 1 && <span className="buy-bar__hint"> · choose a theatre</span>}
             </span>
             <div className="buy-bar__actions">
               {buys.map((buy) => (

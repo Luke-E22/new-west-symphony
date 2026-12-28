@@ -571,6 +571,39 @@
   position: sticky;
   top: 140px;
 }
+.ticket-panel__poster {
+  position: relative;
+  aspect-ratio: 1 / 1;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  margin-bottom: var(--space-5);
+}
+/* On sale: the theatre buttons come first and the panel rises into the hero,
+   so both are on screen before any scrolling. */
+.ticket-panel--raised .ticket-panel__poster {
+  margin-top: var(--space-5);
+}
+@media (min-width: 961px) {
+  .ticket-panel--raised {
+    z-index: 3;
+    margin-top: -400px;
+  }
+  /* Keep the title clear of the panel's column. */
+  .hero--tickets .hero__content {
+    max-width: min(640px, calc(100% - 380px - var(--space-8)));
+  }
+}
+@media (min-width: 641px) and (max-width: 960px) {
+  .ticket-panel--raised {
+    order: -1;
+  }
+  .ticket-panel--raised .ticket-panel__poster {
+    display: none;
+  }
+  .ticket-panel--raised .buy-options {
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  }
+}
 .price-list {
   list-style: none;
   display: flex;
@@ -1499,11 +1532,6 @@
 .buy-options {
   display: grid;
   gap: var(--space-4);
-}
-.buy-options__note {
-  font: var(--type-body-s);
-  color: var(--text-muted);
-  margin: 0 0 var(--space-4);
 }
 .buy-option__when {
   font: var(--type-caption);
