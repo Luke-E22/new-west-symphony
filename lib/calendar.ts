@@ -3,11 +3,13 @@ import {
   CONCERTS,
   EVENTS,
   VENUES,
+  upcomingConcerts,
   eventDateLabel,
   eventEndIso,
   localDateLabel,
   type Concert,
   type SiteEvent,
+  type VenueKey,
 } from "@/lib/data";
 
 /**
@@ -15,6 +17,10 @@ import {
  * served as an .ics file (Apple, Outlook) from /calendar/<id>.ics or opened as a
  * prefilled Google Calendar event. All times go out in UTC, so no timezone
  * definitions are needed and daylight-saving weekends stay correct.
+ *
+ * The season feeds (all-concerts*.ics) hold every upcoming concert. Visitors
+ * subscribe to their address, so the file names must not change: a subscribed
+ * calendar keeps reading them and picks up new dates and changes by itself.
  */
 
 export interface CalendarEntry {
@@ -84,12 +90,42 @@ export function upcomingConcertEntries(concert: Concert, now: Date = new Date())
   return concertEntries(concert).filter((e) => new Date(e.start).getTime() > now.getTime());
 }
 
+export interface CalendarFeed {
+  file: string;
+  /** The calendar's name in the visitor's app. */
+  name: string;
+  entries: CalendarEntry[];
+}
+
+/** Every upcoming concert, in both halls or in one of them. */
+function concertFeed(venueKey?: VenueKey, now: Date = new Date()): CalendarFeed {
+  const city = venueKey && VENUES[venueKey].city;
+  return {
+    file: city ? `all-concerts-${slugify(city)}.ics` : "all-concerts.ics",
+    name: city ? `${SITE.name}, ${city}` : SITE.name,
+    entries: upcomingConcerts(now)
+      .flatMap((concert) =>
+        concertEntries({
+          ...concert,
+          performances: concert.performances.filter((p) => !venueKey || p.venueKey === venueKey),
+        }),
+      )
+      .filter((e) => new Date(e.end).getTime() > now.getTime()),
+  };
+}
+
+export const concertFeeds = (now: Date = new Date()): CalendarFeed[] => [
+  concertFeed(undefined, now),
+  concertFeed("to", now),
+  concertFeed("cam", now),
+];
+
 /** 2027-01-31T03:00:00.000Z becomes 20270131T030000Z */
 const utcStamp = (iso: string) =>
   new Date(iso).toISOString().replace(/[-:]/g, "").replace(/\.\d{3}/, "");
 
 const escapeText = (s: string) =>
-  s.replace(/\\/g, "\\\\").replace(/;/g, "\;").replace(/,/g, "\\,").replace(/\r?\n/g, "\\n");
+  s.replace(/\\/g, "\\\\").replace(/;/g, "\\;").replace(/,/g, "\\,").replace(/\r?\n/g, "\\n");
 
 const encoder = new TextEncoder();
 
@@ -114,14 +150,9 @@ function fold(line: string): string {
   return parts.join("\r\n ");
 }
 
-export function buildIcs(entry: CalendarEntry, now: Date = new Date()): string {
+function eventLines(entry: CalendarEntry, now: Date): string[] {
   const host = new URL(SITE.url).hostname;
   return [
-    "BEGIN:VCALENDAR",
-    "VERSION:2.0",
-    `PRODID:-//${SITE.name}//Website//EN`,
-    "CALSCALE:GREGORIAN",
-    "METHOD:PUBLISH",
     "BEGIN:VEVENT",
     `UID:${entry.id}@${host}`,
     `DTSTAMP:${utcStamp(now.toISOString())}`,
@@ -132,6 +163,29 @@ export function buildIcs(entry: CalendarEntry, now: Date = new Date()): string {
     `DESCRIPTION:${escapeText(entry.description)}`,
     `URL:${entry.url}`,
     "END:VEVENT",
+  ];
+}
+
+/** `feedName` marks a calendar people subscribe to; leave it out for one date. */
+export function buildIcs(
+  entries: CalendarEntry[],
+  feedName?: string,
+  now: Date = new Date(),
+): string {
+  return [
+    "BEGIN:VCALENDAR",
+    "VERSION:2.0",
+    `PRODID:-//${SITE.name}//Website//EN`,
+    "CALSCALE:GREGORIAN",
+    "METHOD:PUBLISH",
+    ...(feedName
+      ? [
+          `X-WR-CALNAME:${escapeText(feedName)}`,
+          "REFRESH-INTERVAL;VALUE=DURATION:P1D",
+          "X-PUBLISHED-TTL:P1D",
+        ]
+      : []),
+    ...entries.flatMap((entry) => eventLines(entry, now)),
     "END:VCALENDAR",
     "",
   ]

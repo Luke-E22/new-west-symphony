@@ -3,7 +3,9 @@ import Image from "next/image";
 import Link from "next/link";
 import EventCard from "@/components/brand/EventCard";
 import SectionHeading from "@/components/brand/SectionHeading";
+import AddAllConcerts from "@/components/sections/AddAllConcerts";
 import ConcertTabs from "@/components/sections/ConcertTabs";
+import { concertFeeds } from "@/lib/calendar";
 import { buildMetadata } from "@/lib/seo/metadata";
 import { BenefitIcon } from "@/components/Icons";
 import { CONCERT_EXTRAS, calendarItems, eventDateWithYear, eventHref } from "@/lib/data";
@@ -20,6 +22,7 @@ export const metadata: Metadata = buildMetadata({
 
 export default function EventsPage() {
   const { upcoming, recent } = calendarItems();
+  const [both, thousandOaks, camarillo] = concertFeeds();
 
   return (
     <>
@@ -49,6 +52,15 @@ export default function EventsPage() {
       <section className="section">
         <div className="container">
           <SectionHeading eyebrow="Coming up" title="On the calendar" />
+          {both.entries.length > 0 && (
+            <AddAllConcerts
+              halls={[
+                { label: "Both halls", file: both.file },
+                { label: "Thousand Oaks", file: thousandOaks.file },
+                { label: "Camarillo", file: camarillo.file },
+              ]}
+            />
+          )}
           {upcoming.length > 0 ? (
             <div className="grid grid-3 mt-6">
               {upcoming.map((item) => (
