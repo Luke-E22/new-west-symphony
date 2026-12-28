@@ -3,6 +3,8 @@ import {
   LEGACY_CHILD_PREFIX,
   LEGACY_EXACT,
   LEGACY_PREFIX,
+  SEASON_2027_LINKS,
+  SEASON_2027_SOURCE,
   VALID_ROUTES,
 } from "./lib/redirects";
 
@@ -65,7 +67,21 @@ const nextConfig: NextConfig = {
       source: string;
       destination: string;
       statusCode: 301 | 308;
+      has?: { type: "query"; key: string; value: string }[];
     }[] = [];
+
+    // The 2027 season page: ?concert=<slug> opens that concert, anything else the season.
+    for (const source of [SEASON_2027_SOURCE, `${SEASON_2027_SOURCE}/`]) {
+      for (const [value, destination] of Object.entries(SEASON_2027_LINKS)) {
+        rules.push({
+          source,
+          destination,
+          statusCode: 301,
+          has: [{ type: "query", key: "concert", value }],
+        });
+      }
+      rules.push({ source, destination: "/concerts", statusCode: 301 });
+    }
 
     // Exact legacy URLs first (first match wins, so before the directory prefixes).
     for (const { source, destination } of LEGACY_EXACT) {

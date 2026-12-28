@@ -955,3 +955,21 @@ export const VALID_ROUTES: string[] = [
   "/press-room",
   "/support/adopt-a-musician"
 ];
+
+/**
+ * The old site's 2027 season page. Its address is used in Instagram Stories and by
+ * search engines. The Instagram link page also uses it with ?concert=<slug>: the
+ * old site ignores the query and shows the season page, and this site opens that
+ * concert (or the subscriptions page for ?concert=packages). One link therefore
+ * works before and after the domain moves here.
+ */
+export const SEASON_2027_SOURCE = "/2027-masterpiece-series";
+export const SEASON_2027_LINKS: Record<string, string> = {
+  "best-of-tchaikovsky": "/concerts/best-of-tchaikovsky",
+  "chopin-second": "/concerts/chopin-second",
+  "rossini-meets-beethoven": "/concerts/rossini-meets-beethoven",
+  "star-wars": "/concerts/star-wars",
+  "beethoven-seventh": "/concerts/beethoven-in-havana",
+  "winter-spectacular": "/concerts/winter-wonderland",
+  packages: "/subscriptions",
+};
