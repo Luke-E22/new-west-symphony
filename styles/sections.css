@@ -2198,6 +2198,16 @@
 .concert-extra > div {
   flex: 1 1 240px;
 }
+/* The way to the 3D seat views, above the program on a concert page. */
+.seat-view-promo {
+  margin: 0 0 var(--space-7);
+}
+.seat-view-promo > .seat-view-promo__halls {
+  flex: 0 1 auto;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
 .program-column {
   max-width: 760px;
 }

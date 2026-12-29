@@ -3,6 +3,7 @@
 export * from "./types";
 export * from "./venues";
 export * from "./concerts";
+export * from "./seatview";
 export * from "./membership";
 export * from "./subscriptions";
 export * from "./events";

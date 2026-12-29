@@ -1,0 +1,1 @@
+var o=[400,1500];async function i(r){for(let n of o)try{return await r()}catch(t){if(t.isMissing||t.name==="AbortError")throw t;await new Promise(s=>{setTimeout(s,n)})}return r()}async function a(r,n){let t=await fetch(r,n);if(!t.ok)throw Object.assign(new Error(`${r} did not come (HTTP ${t.status})`),{isMissing:t.status===404});return t}export{i as a,a as b};

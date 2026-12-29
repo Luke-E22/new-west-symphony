@@ -7,6 +7,7 @@ import {
   SEASON_2027_SOURCE,
   VALID_ROUTES,
 } from "./lib/redirects";
+import { SEAT_VIEW_PATHS } from "./lib/data/seatview";
 
 /**
  * Security headers (audit H4). This is a fully static/SSG marketing site, so a
@@ -61,6 +62,19 @@ const nextConfig: NextConfig = {
   },
   async headers() {
     return [{ source: "/:path*", headers: securityHeaders }];
+  },
+  /**
+   * The 3D seat views are static pages in public/seat-view/<hall>/. Next serves
+   * public files by their full name only, so the folder address gets its
+   * index.html here (after the filesystem check, so their own files are untouched).
+   * A source matches with and without the last slash; the page finds its files
+   * either way, because it names the folder in <base>.
+   */
+  async rewrites() {
+    return Object.values(SEAT_VIEW_PATHS).map((path) => ({
+      source: path.slice(0, -1),
+      destination: `${path}index.html`,
+    }));
   },
   async redirects() {
     const rules: {

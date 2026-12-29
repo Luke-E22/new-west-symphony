@@ -6,6 +6,7 @@ import Button from "@/components/core/Button";
 import Card from "@/components/core/Card";
 import { buildMetadata } from "@/lib/seo/metadata";
 import { VENUES, VISIT_PERKS } from "@/lib/data";
+import { SEAT_VIEW_PATHS } from "@/lib/data/seatview";
 
 export const metadata: Metadata = buildMetadata({
   title: "Visit",
@@ -84,6 +85,10 @@ export default function VisitPage() {
                     <Button href={mapsHref(venue.addressLine)} variant="ghost">
                       Get directions
                     </Button>
+                    {/* A static page, not a Next route: a plain anchor (lib/data/seatview.ts). */}
+                    <a href={SEAT_VIEW_PATHS[venue.key]} className="btn btn--ghost btn--md">
+                      See the view from your seat
+                    </a>
                     <Button href="/concerts" variant="link">
                       What&rsquo;s playing →
                     </Button>
