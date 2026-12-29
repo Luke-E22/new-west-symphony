@@ -61,7 +61,6 @@ export interface Concert {
   /** Program broken into bullet lines for the detail page. */
   programList: string[];
   blurb: string;
-  priceTiers: PriceTier[];
   /** Real per-concert ticketing URLs, keyed by venue — Thousand Oaks
    *  (Ticketmaster) and Camarillo (Salesforce) sell separately, so a concert
    *  carries one per venue (audit M1, resolved Aug 2026 for the 2026 concerts
