@@ -7,6 +7,8 @@ const eslintConfig = defineConfig([
   ...nextTs,
   // Override default ignores of eslint-config-next.
   globalIgnores([
+    // The 3D seat views: built files from another project, see SEAT-VIEW.md.
+    "public/seat-view/**",
     // Default ignores of eslint-config-next:
     ".next/**",
     "out/**",

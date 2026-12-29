@@ -20,6 +20,7 @@ import {
   isConcertPast,
   ticketLinks,
 } from "@/lib/data";
+import { seatViewHref } from "@/lib/data/seatview";
 import { hasProgramDocs } from "@/lib/data/programs";
 import { MEMBERSHIP_PURCHASE_URL } from "@/lib/config";
 
@@ -159,6 +160,33 @@ export default async function ConcertDetailPage({
                 {calendarEntries.map((entry) => (
                   <AddToCalendar key={entry.id} entry={entry} />
                 ))}
+              </div>
+            )}
+
+            {/* The 3D seat views are static pages, not Next routes: plain anchors
+                (lib/data/seatview.ts). Here, not in the ticket panel, because
+                the panel is hidden on phones. */}
+            {onSale && (
+              <div className="concert-extra seat-view-promo">
+                <div>
+                  <div className="minilabel">Before you choose</div>
+                  <p className="concert-extra__title">See the view from your seat</p>
+                  <p className="muted">
+                    Walk through a 3D model of {buys.length > 1 ? "each hall" : "the hall"}, pick a
+                    seat, and see the stage from there, with ticket prices.
+                  </p>
+                </div>
+                <div className="seat-view-promo__halls">
+                  {buys.map((buy) => (
+                    <a
+                      key={buy.venueKey}
+                      href={seatViewHref(buy.venueKey, concert)}
+                      className="btn btn--ghost btn--md"
+                    >
+                      {buys.length > 1 ? buy.city : "Open the 3D view"}
+                    </a>
+                  ))}
+                </div>
               </div>
             )}
 

@@ -12,6 +12,8 @@ const STATIC_ROUTES = [
   "/support/sponsors",
   "/support",
   "/visit",
+  "/seat-view/thousand-oaks/",
+  "/seat-view/camarillo/",
   "/education",
   "/about",
   "/get-involved",
