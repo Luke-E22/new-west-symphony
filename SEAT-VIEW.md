@@ -11,7 +11,12 @@ the next copy overwrites them.
 - `lib/data/seatview.ts` holds the addresses and `seatViewHref(venueKey, concert)`, which
   opens a hall on one concert (`/seat-view/camarillo/#chopin`). The concert is found by
   the day it plays, so renaming a concert here does not break the link.
-- Link to them with a plain `<a>`, not `<Link>` or `<Button>`.
+- The Buy Tickets buttons open them: `ticketLinks(concert)` in `lib/data/concerts.ts`
+  gives the seat view as `href` when it knows the concert, and the ticket site itself
+  as `ticketHref`. The purchase finishes on the ticket site, from inside the seat view.
+  A concert the seat view does not know keeps its direct ticket link.
+- `<Button>` knows these paths and renders a plain `<a>` in the same tab. Elsewhere use
+  `<a>`, not `<Link>`.
 - They run under the site's Content-Security-Policy as it is (no workers, no outside hosts).
 - ESLint skips the folder.
 

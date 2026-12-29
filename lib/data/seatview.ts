@@ -6,8 +6,8 @@ import type { Concert, VenueKey } from "./types";
  * view's own project (see SEAT-VIEW.md). next.config.ts serves
  * each folder's index.html at the folder address below.
  *
- * Link to them with a plain <a>, not <Link> or <Button>: the client router
- * has no page to fetch there.
+ * The client router has no page to fetch there: <Button> knows these paths and
+ * renders a plain <a>; elsewhere use <a>, not <Link>.
  */
 export const SEAT_VIEW_PATHS: Record<VenueKey, string> = {
   to: "/seat-view/thousand-oaks/",
@@ -37,13 +37,16 @@ const SEAT_VIEW_CONCERTS: Record<VenueKey, Record<string, string>> = {
   },
 };
 
+/** True for an address of a seat view page: a static page, so no client routing. */
+export const isSeatViewPath = (href: string) => href.startsWith("/seat-view/");
+
 /**
- * Where a hall's seat view is. With a concert it opens on that concert (its
- * prices and its ticket link); a concert the seat view does not know opens
- * the hall alone.
+ * A hall's seat view opened on this concert (its prices and its ticket link),
+ * or undefined when the seat view does not know the concert. The Buy buttons
+ * go here first; the purchase itself finishes on the ticket site.
  */
-export function seatViewHref(venueKey: VenueKey, concert?: Concert): string {
-  const perf = concert?.performances.find((p) => p.venueKey === venueKey);
+export function seatViewForConcert(venueKey: VenueKey, concert: Concert): string | undefined {
+  const perf = concert.performances.find((p) => p.venueKey === venueKey);
   const id = perf && SEAT_VIEW_CONCERTS[venueKey][perf.startDate.slice(0, 10)];
-  return id ? `${SEAT_VIEW_PATHS[venueKey]}#${id}` : SEAT_VIEW_PATHS[venueKey];
+  return id ? `${SEAT_VIEW_PATHS[venueKey]}#${id}` : undefined;
 }

@@ -3,6 +3,7 @@
 import Link from "next/link";
 import type { MouseEventHandler, ReactNode } from "react";
 import { track as sendGaEvent, type GaEvent } from "@/lib/analytics";
+import { isSeatViewPath } from "@/lib/data/seatview";
 
 type Variant = "gold" | "solid" | "ghost" | "link";
 type Size = "sm" | "md" | "lg";
@@ -49,8 +50,9 @@ function classes(
 
 // A leading-slash path is an app route unless it points at a file (e.g. the
 // Legacy Society PDF) — documents must be plain anchors, not client routing.
+// The 3D seat views are static pages too: a plain anchor in the same tab.
 const isInternal = (href: string) =>
-  href.startsWith("/") && !href.split("/").pop()!.includes(".");
+  href.startsWith("/") && !isSeatViewPath(href) && !href.split("/").pop()!.includes(".");
 const isAnchor = (href: string) => href.startsWith("#");
 
 /**
@@ -91,7 +93,7 @@ export default function Button({
         </Link>
       );
     }
-    const external = !isAnchor(href);
+    const external = !isAnchor(href) && !isSeatViewPath(href);
     return (
       <a
         href={href}
