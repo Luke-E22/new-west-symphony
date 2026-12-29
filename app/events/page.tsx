@@ -102,6 +102,35 @@ export default function EventsPage() {
         </div>
       </section>
 
+      <section className="section anchor-target" id="symphony-and-soiree">
+        <div className="container">
+          <SectionHeading
+            eyebrow="Before the concert"
+            title="Symphony & Soirée"
+            subtitle="A reception for younger concertgoers: dress up, have a bite, meet new people, then hear the orchestra together."
+          />
+          <div className="photo-pair mt-6">
+            <div className="media-frame media-frame--wide">
+              <Image
+                src="/assets/photos/soiree-terrace.jpg"
+                alt="Guests in evening wear under string lights on the terrace at a Symphony & Soirée reception"
+                fill
+                sizes="(max-width: 960px) 100vw, 50vw"
+              />
+            </div>
+            <div className="media-frame media-frame--wide">
+              <Image
+                src="/assets/photos/soiree-welcome.jpg"
+                alt="Michael Christie welcoming guests at a Symphony & Soirée reception"
+                fill
+                sizes="(max-width: 960px) 100vw, 50vw"
+              />
+            </div>
+          </div>
+          <p className="caption">Symphony &amp; Soirée, October 2025, Thousand Oaks.</p>
+        </div>
+      </section>
+
       {recent.length > 0 && (
         <section className="section">
           <div className="container">

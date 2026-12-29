@@ -347,10 +347,9 @@ export default function HomePage() {
               </div>
               <div className="media-frame">
                 <Image
-                  src="/assets/photos/edu-symphonic.jpg"
-                  alt="Schoolchildren at a New West Symphony education concert"
+                  src="/assets/photos/soiree-guests.jpg"
+                  alt="Guests dressed for the evening at a Symphony & Soirée reception, with the Conejo Valley hills behind them"
                   fill
-                  quality={60}
                   sizes="(max-width: 960px) 100vw, 45vw"
                   style={{ objectFit: "cover" }}
                 />

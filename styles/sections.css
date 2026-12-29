@@ -165,6 +165,14 @@
 .media-frame--tall {
   aspect-ratio: 3 / 4;
 }
+.media-frame--wide {
+  aspect-ratio: 16 / 9;
+}
+.photo-pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 26px;
+}
 .caption {
   font: var(--type-caption);
   font-style: italic;
@@ -1316,6 +1324,7 @@
   .steps-grid {
     grid-template-columns: repeat(2, 1fr);
   }
+  .photo-pair,
   .split,
   .split--media-end,
   .feature-panel,
