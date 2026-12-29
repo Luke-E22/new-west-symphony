@@ -421,27 +421,35 @@ export default async function ConcertDetailPage({
           </div>
         ) : (
           <div className="buy-bar">
-            <span className="buy-bar__price">
-              Tickets from {fromPrice}
-              {buys.length > 1 && <span className="buy-bar__hint"> · choose a theatre</span>}
-            </span>
+            {/* One theatre: one price line. Two: each theatre's own from-price
+                sits over its button, since the two are priced differently. */}
+            {buys.length === 1 && (
+              <span className="buy-bar__price">Tickets from {fromPrice}</span>
+            )}
             <div className="buy-bar__actions">
               {buys.map((buy) => (
-                <Button
-                  key={buy.venueKey}
-                  href={buy.href}
-                  variant="gold"
-                  size="md"
-                  aria-label={`Buy tickets for ${buy.city}${buy.when ? `, ${buy.when}` : ""}`}
-                  track="buy_tickets_click"
-                  trackParams={{
-                    location: "concert-sticky-bar",
-                    concert: concert.slug,
-                    venue: buy.venueKey,
-                  }}
-                >
-                  {buys.length > 1 ? buy.city : "Buy Tickets"}
-                </Button>
+                <div className="buy-bar__venue" key={buy.venueKey}>
+                  {buys.length > 1 && (
+                    <span className="buy-bar__price">
+                      From {venueFromPrice(buy.venueKey)}
+                    </span>
+                  )}
+                  <Button
+                    href={buy.href}
+                    variant="gold"
+                    size="md"
+                    fullWidth
+                    aria-label={`Buy tickets for ${buy.city}${buy.when ? `, ${buy.when}` : ""}, from ${venueFromPrice(buy.venueKey)}`}
+                    track="buy_tickets_click"
+                    trackParams={{
+                      location: "concert-sticky-bar",
+                      concert: concert.slug,
+                      venue: buy.venueKey,
+                    }}
+                  >
+                    {buys.length > 1 ? buy.city : "Buy Tickets"}
+                  </Button>
+                </div>
               ))}
             </div>
           </div>
