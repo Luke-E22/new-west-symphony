@@ -1,5 +1,6 @@
 import { EXTERNAL } from "@/lib/config";
 import { VENUES } from "./venues";
+import { seatViewForConcert } from "./seatview";
 import type { Concert, PriceTier, VenueKey } from "./types";
 
 /**
@@ -496,22 +497,34 @@ export interface TicketLink {
   city: string;
   /** When that venue's performance is, e.g. "Jan 24 · Sat 7 PM". */
   when?: string;
+  /** Where Buy leads: the hall's 3D seat view on this concert when it knows
+   *  the concert, otherwise the ticket site. */
   href: string;
+  /** The ticket site itself (Ticketmaster or the Camarillo ticket site). */
+  ticketHref: string;
+  /** True when href is the seat view, so a direct ticket link is worth offering. */
+  viaSeatView: boolean;
 }
 
 /**
  * The buy links for a concert — one per venue, in the concert's venue order.
  * The two halls sell through separate ticketing pages, so a concert playing
- * both offers two buys; a single-venue concert yields one.
+ * both offers two buys; a single-venue concert yields one. Buy opens the
+ * hall's 3D seat view first (choose a seat, see the stage, then on to the
+ * ticket site); ticketHref is the ticket site itself.
  */
 export function ticketLinks(concert: Concert): TicketLink[] {
   return concert.venueKeys.map((key) => {
     const perf = concert.performances.find((p) => p.venueKey === key);
+    const ticketHref = concert.ticketUrls?.[key] ?? VENUE_TICKET_FALLBACK[key];
+    const seatView = seatViewForConcert(key, concert);
     return {
       venueKey: key,
       city: VENUES[key].city,
       when: perf ? `${localDateLabel(perf.startDate)} · ${perf.timeLabel}` : undefined,
-      href: concert.ticketUrls?.[key] ?? VENUE_TICKET_FALLBACK[key],
+      href: seatView ?? ticketHref,
+      ticketHref,
+      viaSeatView: seatView !== undefined,
     };
   });
 }

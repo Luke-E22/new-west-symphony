@@ -2226,11 +2226,11 @@
 .seat-view-promo {
   margin: 0 0 var(--space-7);
 }
-.seat-view-promo > .seat-view-promo__halls {
+.seat-view-promo > .seat-view-promo__skip {
   flex: 0 1 auto;
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-3);
+  margin: 0;
+  font: var(--type-body-s);
+  color: var(--text-muted);
 }
 .program-column {
   max-width: 760px;

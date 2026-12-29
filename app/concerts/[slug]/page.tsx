@@ -24,7 +24,6 @@ import {
   ticketLinks,
   venueFromPrice,
 } from "@/lib/data";
-import { seatViewHref } from "@/lib/data/seatview";
 import { hasProgramDocs } from "@/lib/data/programs";
 import { MEMBERSHIP_PURCHASE_URL } from "@/lib/config";
 
@@ -167,30 +166,35 @@ export default async function ConcertDetailPage({
               </div>
             )}
 
-            {/* The 3D seat views are static pages, not Next routes: plain anchors
-                (lib/data/seatview.ts). Here, not in the ticket panel, because
-                the panel is hidden on phones. */}
-            {onSale && (
+            {/* Buy opens the hall's 3D seat view first (lib/data/seatview.ts).
+                This says so, and keeps a direct way to the ticket site. Here,
+                not in the ticket panel, because the panel is hidden on phones. */}
+            {onSale && buys.some((buy) => buy.viaSeatView) && (
               <div className="concert-extra seat-view-promo">
                 <div>
-                  <div className="minilabel">Before you choose</div>
-                  <p className="concert-extra__title">See the view from your seat</p>
+                  <div className="minilabel">How buying works</div>
+                  <p className="concert-extra__title">Choose your seat in 3D first</p>
                   <p className="muted">
-                    Walk through a 3D model of {buys.length > 1 ? "each hall" : "the hall"}, pick a
-                    seat, and see the stage from there, with ticket prices.
+                    Buy Tickets opens a model of the hall. Pick a seat, see the stage from it,
+                    then finish on the ticket site.
                   </p>
                 </div>
-                <div className="seat-view-promo__halls">
-                  {buys.map((buy) => (
-                    <a
-                      key={buy.venueKey}
-                      href={seatViewHref(buy.venueKey, concert)}
-                      className="btn btn--ghost btn--md"
-                    >
-                      {buys.length > 1 ? buy.city : "Open the 3D view"}
-                    </a>
+                <p className="seat-view-promo__skip">
+                  Skip to the ticket site:{" "}
+                  {buys.map((buy, i) => (
+                    <span key={buy.venueKey}>
+                      {i > 0 && " · "}
+                      <a
+                        href={buy.ticketHref}
+                        className="quiet-link"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        {buys.length > 1 ? buy.city : "buy directly"}
+                      </a>
+                    </span>
                   ))}
-                </div>
+                </p>
               </div>
             )}
 
