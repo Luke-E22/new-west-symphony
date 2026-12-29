@@ -1378,12 +1378,15 @@
   .hero--sm {
     min-height: 360px;
   }
+  .hero--banner {
+    min-height: 240px;
+  }
   .ticket-panel {
     position: static;
   }
-  /* Stacked: the words and the button come before the picture. */
-  .split--text-first > :last-child {
-    order: -1;
+  /* Support, stacked: a shallower photo leaves room for the gift panel. */
+  .support-hero .media-frame {
+    aspect-ratio: 16 / 9;
   }
 }
 @media (max-width: 640px) {
@@ -1440,6 +1443,16 @@
 .section--intro + .section-tight {
   padding-top: 0;
 }
+/* The concert program page on a computer: the list of works starts on the
+   first screen, under a shallower title band. */
+@media (min-width: 961px) {
+  .section.program-head {
+    padding-block: var(--space-8) var(--space-7);
+  }
+  .program-head + .section {
+    padding-top: var(--space-7);
+  }
+}
 /* Lists that follow the tabs or the venue filter start right under them. */
 .page-tabs + .section,
 .filter-bar + .section {
@@ -1452,6 +1465,21 @@
   .page-tabs + .section,
   .filter-bar + .section {
     padding-top: var(--space-6);
+  }
+  /* Support on a phone: the photo, the headline and Donate share the first
+     screen, so the caption and the paragraph are left to larger screens. */
+  .support-hero {
+    padding-top: var(--space-5);
+  }
+  .support-hero .split {
+    gap: var(--space-5);
+  }
+  .support-hero .caption,
+  .support-hero .legacy-card .lead {
+    display: none;
+  }
+  .support-hero .legacy-card {
+    padding: var(--space-5);
   }
 }
 
