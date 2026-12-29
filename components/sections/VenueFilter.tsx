@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useMemo, useState } from "react";
+import { useMemo, useState, type ReactNode } from "react";
 import Badge from "@/components/core/Badge";
 import Button from "@/components/core/Button";
 import { ticketLinks, type Concert, type VenueKey } from "@/lib/data";
@@ -108,11 +108,14 @@ export default function VenueFilter({
   upcoming,
   past,
   programSlugs,
+  afterUpcoming,
 }: {
   upcoming: Concert[];
   past: Concert[];
   /** Concerts with a posted program or notes. */
   programSlugs: string[];
+  /** Shown after the upcoming concerts and before the past ones. */
+  afterUpcoming?: ReactNode;
 }) {
   const [filter, setFilter] = useState<Filter>("all");
 
@@ -186,6 +189,10 @@ export default function VenueFilter({
             </div>
           </section>
         ))}
+
+        {afterUpcoming && visUpcoming.length > 0 && (
+          <div style={{ marginBottom: "var(--space-9)" }}>{afterUpcoming}</div>
+        )}
 
         {visPast.length > 0 && (
           <section aria-labelledby="past-heading" id="past" style={{ scrollMarginTop: 64 }}>

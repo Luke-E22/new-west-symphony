@@ -23,7 +23,7 @@ export default function SupportPage() {
     <>
       {/* 1 — Split hero */}
       <section className="section">
-        <div className="container split">
+        <div className="container split split--text-first">
           <div>
             <div className="media-frame">
               <Image

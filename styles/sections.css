@@ -18,7 +18,7 @@
   min-height: 420px;
 }
 .hero--banner {
-  min-height: 300px;
+  min-height: 240px;
 }
 .hero__media {
   position: absolute;
@@ -1370,8 +1370,20 @@
   .hero {
     min-height: 560px;
   }
+  /* The shorter heroes keep their own heights here: the rule above comes later
+     in the file than theirs, so without these it made every hero 560px. */
+  .hero--md {
+    min-height: 460px;
+  }
+  .hero--sm {
+    min-height: 360px;
+  }
   .ticket-panel {
     position: static;
+  }
+  /* Stacked: the words and the button come before the picture. */
+  .split--text-first > :last-child {
+    order: -1;
   }
 }
 @media (max-width: 640px) {
@@ -1400,6 +1412,46 @@
   }
   .buy-bar {
     display: flex;
+  }
+  /* On a phone an inner page's hero is only as tall as its words, so what the
+     visitor came for starts on the first screen. The home hero keeps its height. */
+  .hero--md,
+  .hero--sm {
+    min-height: 0;
+  }
+  .hero--banner {
+    min-height: 200px;
+  }
+  .hero--md .hero__inner,
+  .hero--sm .hero__inner {
+    padding-block: var(--space-7);
+  }
+  .hero--banner .hero__banner-title {
+    padding-block: var(--space-5);
+  }
+}
+
+/* ============================================ First screen (less scrolling) = */
+/* A section that holds only the page heading: the content follows closely. */
+.section--intro {
+  padding-block: var(--space-8) var(--space-6);
+}
+.section--intro + .section,
+.section--intro + .section-tight {
+  padding-top: 0;
+}
+/* Lists that follow the tabs or the venue filter start right under them. */
+.page-tabs + .section,
+.filter-bar + .section {
+  padding-top: var(--space-7);
+}
+@media (max-width: 640px) {
+  .section--intro {
+    padding-block: var(--space-6) var(--space-5);
+  }
+  .page-tabs + .section,
+  .filter-bar + .section {
+    padding-top: var(--space-6);
   }
 }
 

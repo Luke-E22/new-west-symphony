@@ -17,7 +17,7 @@ export default function PressRoomPage() {
   return (
     <>
       {/* 1 — Header */}
-      <section className="section">
+      <section className="section section--intro">
         <div className="container container-narrow">
           <SectionHeading
             as="h1"
