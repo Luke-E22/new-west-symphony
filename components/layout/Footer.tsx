@@ -9,7 +9,6 @@ const SOCIALS = [
   { label: "Facebook", name: "facebook", href: SOCIAL.facebook },
   { label: "Instagram", name: "instagram", href: SOCIAL.instagram },
   { label: "YouTube", name: "youtube", href: SOCIAL.youtube },
-  { label: "Spotify", name: "spotify", href: SOCIAL.spotify },
 ] as const;
 
 export default function Footer() {

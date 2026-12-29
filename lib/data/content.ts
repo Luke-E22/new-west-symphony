@@ -7,7 +7,7 @@
 export const IMPACT_STATS = [
   { n: "8,000+", label: "students reached each year" },
   { n: "12", label: "Title-I schools served" },
-  { n: "30", label: "years of music at home" },
+  { n: "31", label: "years of music at home" },
 ];
 
 export const ABOUT_STATS = [

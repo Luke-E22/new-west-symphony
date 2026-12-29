@@ -632,6 +632,24 @@
 .price-list .price {
   font: 600 18px/1 var(--font-display);
   color: var(--nws-navy);
+  white-space: nowrap;
+}
+/* Concert ticket panel: the per-section prices, closed until asked for. */
+.price-details {
+  margin-top: var(--space-5);
+}
+.price-details summary {
+  cursor: pointer;
+  font: var(--type-eyebrow);
+  letter-spacing: var(--tracking-eyebrow);
+  text-transform: uppercase;
+  color: var(--nws-navy);
+}
+.price-details .minilabel {
+  margin-top: var(--space-4);
+}
+.price-details .price-list {
+  margin: var(--space-1) 0 0;
 }
 
 /* Mobile sticky Buy bar (concert detail) */
@@ -669,6 +687,12 @@
 .buy-bar__actions > * {
   flex: 1 1 0;
   min-width: 0;
+}
+.buy-bar__venue {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  text-align: center;
 }
 
 /* ======================================================= Membership ======= */

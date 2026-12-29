@@ -50,7 +50,6 @@ export const SOCIAL = {
   facebook: "https://www.facebook.com/newwestsymphony",
   instagram: "https://www.instagram.com/newwestsymphony",
   youtube: "https://www.youtube.com/@newwestsymphony",
-  spotify: "https://open.spotify.com/",
 } as const;
 
 /**

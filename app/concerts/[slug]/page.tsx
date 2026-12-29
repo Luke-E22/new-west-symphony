@@ -13,12 +13,16 @@ import { buildMetadata } from "@/lib/seo/metadata";
 import { concertJsonLd } from "@/lib/seo/jsonld";
 import {
   CONCERTS,
+  PRICES_AS_OF,
   VENUES,
+  VENUE_PRICES,
+  concertFromPrice,
   eventBeforeConcert,
   eventDateLabel,
   getConcert,
   isConcertPast,
   ticketLinks,
+  venueFromPrice,
 } from "@/lib/data";
 import { seatViewHref } from "@/lib/data/seatview";
 import { hasProgramDocs } from "@/lib/data/programs";
@@ -69,7 +73,7 @@ export default async function ConcertDetailPage({
   const more = CONCERTS.filter(
     (c) => c.slug !== concert.slug && c.season === concert.season,
   ).slice(0, 3);
-  const lowest = Math.min(...concert.priceTiers.map((t) => t.amount));
+  const fromPrice = concertFromPrice(concert);
   // One buy per venue: Thousand Oaks and Camarillo ticket separately.
   const buys = ticketLinks(concert);
   const isPast = isConcertPast(concert);
@@ -314,7 +318,7 @@ export default async function ConcertDetailPage({
                 </>
               ) : (
                 <>
-                  <div className="info-cell__label">Tickets from ${lowest}</div>
+                  <div className="info-cell__label">Tickets from {fromPrice}</div>
                   <h2 style={{ font: "var(--type-h2)", color: "var(--text-strong)", margin: "var(--space-2) 0 0" }}>
                     {buys.length > 1 ? "Choose your theatre" : "Choose your seats"}
                   </h2>
@@ -335,24 +339,34 @@ export default async function ConcertDetailPage({
                         >
                           {buys.length > 1 ? `Buy for ${buy.city}` : "Buy Tickets"}
                         </Button>
-                        {buy.when && <p className="buy-option__when">{buy.when}</p>}
+                        <p className="buy-option__when">
+                          {buy.when && `${buy.when} · `}from {venueFromPrice(buy.venueKey)}
+                        </p>
                       </div>
                     ))}
                   </div>
                   {poster}
-                  {/* Seating tiers are real categories; per-season single-ticket
-                      prices are unconfirmed (audit H7), so we show the tiers and
-                      a "from" anchor but not hard per-tier prices. */}
-                  <ul className="price-list">
-                    {concert.priceTiers.map((t) => (
-                      <li key={t.tier}>
-                        <span>{t.tier}</span>
-                      </li>
+                  {/* Real per-venue prices (lib/data/concerts.ts, VENUE_PRICES),
+                      folded away so the two buy buttons stay the first thing seen. */}
+                  <details className="price-details">
+                    <summary>Prices by section</summary>
+                    {buys.map((buy) => (
+                      <div key={buy.venueKey}>
+                        {buys.length > 1 && <div className="minilabel">{buy.city}</div>}
+                        <ul className="price-list">
+                          {VENUE_PRICES[buy.venueKey].map((t) => (
+                            <li key={t.tier}>
+                              <span>{t.tier}</span>
+                              <span className="price">{t.price}</span>
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
                     ))}
-                  </ul>
+                  </details>
                   <p className="footnote">
-                    Seating tiers are representative; {concert.season} single-ticket
-                    prices are subject to change.
+                    Per ticket, fees included, as of {PRICES_AS_OF}. The ticket page
+                    shows the final price.
                   </p>
                   <p className="footnote mt-4" style={{ textAlign: "center" }}>
                     <a href={MEMBERSHIP_PURCHASE_URL} className="quiet-link">
@@ -381,7 +395,13 @@ export default async function ConcertDetailPage({
                 time={c.dateLabel}
                 venue={c.venuesLabel}
                 href={`/concerts/${c.slug}`}
-                ctaLabel={c.ticketsComingSoon ? "Tickets coming soon" : undefined}
+                ctaLabel={
+                  isConcertPast(c)
+                    ? "Concert details"
+                    : c.ticketsComingSoon
+                      ? "Tickets coming soon"
+                      : undefined
+                }
               />
             ))}
           </div>
@@ -401,27 +421,35 @@ export default async function ConcertDetailPage({
           </div>
         ) : (
           <div className="buy-bar">
-            <span className="buy-bar__price">
-              Tickets from ${lowest}
-              {buys.length > 1 && <span className="buy-bar__hint"> · choose a theatre</span>}
-            </span>
+            {/* One theatre: one price line. Two: each theatre's own from-price
+                sits over its button, since the two are priced differently. */}
+            {buys.length === 1 && (
+              <span className="buy-bar__price">Tickets from {fromPrice}</span>
+            )}
             <div className="buy-bar__actions">
               {buys.map((buy) => (
-                <Button
-                  key={buy.venueKey}
-                  href={buy.href}
-                  variant="gold"
-                  size="md"
-                  aria-label={`Buy tickets for ${buy.city}${buy.when ? `, ${buy.when}` : ""}`}
-                  track="buy_tickets_click"
-                  trackParams={{
-                    location: "concert-sticky-bar",
-                    concert: concert.slug,
-                    venue: buy.venueKey,
-                  }}
-                >
-                  {buys.length > 1 ? buy.city : "Buy Tickets"}
-                </Button>
+                <div className="buy-bar__venue" key={buy.venueKey}>
+                  {buys.length > 1 && (
+                    <span className="buy-bar__price">
+                      From {venueFromPrice(buy.venueKey)}
+                    </span>
+                  )}
+                  <Button
+                    href={buy.href}
+                    variant="gold"
+                    size="md"
+                    fullWidth
+                    aria-label={`Buy tickets for ${buy.city}${buy.when ? `, ${buy.when}` : ""}, from ${venueFromPrice(buy.venueKey)}`}
+                    track="buy_tickets_click"
+                    trackParams={{
+                      location: "concert-sticky-bar",
+                      concert: concert.slug,
+                      venue: buy.venueKey,
+                    }}
+                  >
+                    {buys.length > 1 ? buy.city : "Buy Tickets"}
+                  </Button>
+                </div>
               ))}
             </div>
           </div>

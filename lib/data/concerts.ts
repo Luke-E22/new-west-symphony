@@ -3,16 +3,51 @@ import { VENUES } from "./venues";
 import type { Concert, PriceTier, VenueKey } from "./types";
 
 /**
- * Standard single-ticket price tiers (§8c — representative; confirm before
- * publishing). Shared across the season; a concert may override.
+ * Single-ticket prices by venue, per ticket with fees included. They are the
+ * same at all six 2027 concerts. Read from each ticket site in December 2026:
+ * Thousand Oaks from the Ticketmaster event pages (Dec 27), Camarillo from the
+ * Salesforce ticket site (Dec 28). Check them again whenever the Ticket Office
+ * changes a price, and update PRICES_AS_OF with them.
  */
-export const PRICE_TIERS: PriceTier[] = [
-  { tier: "Premium Orchestra", price: "$95", amount: 95 },
-  { tier: "Orchestra", price: "$75", amount: 75 },
-  { tier: "Balcony", price: "$45", amount: 45 },
-  { tier: "Student (with ID)", price: "$20", amount: 20 },
-  { tier: "Family 4-Pack", price: "$120", amount: 120 },
-];
+export const VENUE_PRICES: Record<VenueKey, PriceTier[]> = {
+  to: [
+    { tier: "Founders Circle & Boxes", price: "$175.85", amount: 175.85 },
+    { tier: "Orchestra", price: "$87.45 to $147.05", amount: 87.45 },
+    { tier: "Mezzanine", price: "$87.45 to $124.45", amount: 87.45 },
+    { tier: "Balcony", price: "$56.60 to $72", amount: 56.6 },
+  ],
+  cam: [
+    { tier: "Orchestra Premium", price: "$159", amount: 159 },
+    { tier: "Orchestra", price: "$87", amount: 87 },
+    { tier: "Mezzanine Premium", price: "$109", amount: 109 },
+    { tier: "Mezzanine", price: "$79", amount: 79 },
+    { tier: "Front rows (A to C)", price: "$51", amount: 51 },
+    { tier: "Balcony", price: "$47", amount: 47 },
+  ],
+};
+
+/** When VENUE_PRICES was last read from the ticket sites. */
+export const PRICES_AS_OF = "December 2026";
+
+/**
+ * A "from" price in whole dollars: $56.60 reads "$57". The exact prices stay
+ * in the section list (VENUE_PRICES).
+ */
+function dollars(amount: number): string {
+  return `$${Math.round(amount)}`;
+}
+
+/** The lowest price at a venue as a whole-dollar label, e.g. "$47". */
+export function venueFromPrice(key: VenueKey): string {
+  return dollars(Math.min(...VENUE_PRICES[key].map((t) => t.amount)));
+}
+
+/** The lowest price across a concert's venues, in whole dollars, e.g. "$47". */
+export function concertFromPrice(concert: Concert): string {
+  return dollars(
+    Math.min(...concert.venueKeys.flatMap((k) => VENUE_PRICES[k].map((t) => t.amount))),
+  );
+}
 
 /**
  * The REAL 2026 Masterpiece Series — six concerts (§8a).
@@ -21,10 +56,10 @@ export const PRICE_TIERS: PriceTier[] = [
  * Thousand Oaks, Sunday 3 PM in Camarillo. Timezone offsets follow US Pacific
  * DST (PST −08:00; PDT −07:00 between Mar 8 and Nov 1, 2026).
  *
- * Concerts 1–3 (Rachmaninoff & Gershwin, Mozart and American Voices, Bernstein,
- * Brahms & Blues) carry `tbc: true` — conductor / guests / program are awaiting
- * confirmation from the program book (§8a). Concerts 4–6 keep their confirmed
- * details. All photography is placeholder (§Assets) — swap for real imagery.
+ * Concerts 1–3 take their conductor, guests and works from NWS's 2026 season
+ * page and the press releases in /assets/press. The January soloist is left
+ * out: the December 2025 release names Harmony Zhu and the January 2026 one
+ * Janice Carissa. All photography is placeholder (§Assets) — swap for real imagery.
  */
 /** A concert's poster is derived from its slug unless it names one, e.g. a
  *  shared "artwork to come" card (poster-tba-2027.jpg) before official art arrives. */
@@ -47,17 +82,16 @@ const SEASON: SeasonEntry[] = [
     ],
     venueKeys: ["to", "cam"],
     venuesLabel: "Thousand Oaks · Camarillo",
-    conductor: "Conductor to be announced",
-    guests: "Soloist to be announced",
-    program: "Rachmaninoff and Gershwin (full program to be confirmed)",
+    conductor: "Michael Christie, conductor",
+    program: "Rachmaninoff: Piano Concerto No. 2 · Gershwin: Suite from Porgy and Bess",
     programList: [
-      "Rachmaninoff: orchestral work (TBC)",
-      "Gershwin: orchestral work (TBC)",
+      "Key / Smith: The Star-Spangled Banner",
+      "Sousa: The Stars and Stripes Forever",
+      "Gershwin: Suite from Porgy and Bess (“Catfish Row”)",
+      "Rachmaninoff: Piano Concerto No. 2 in C Minor, Op. 18",
     ],
     blurb:
       "The lush romanticism of Rachmaninoff meets the jazz-inflected American sound of Gershwin to open the new year.",
-    priceTiers: PRICE_TIERS,
-    tbc: true,
   },
   {
     slug: "mozart-american-voices",
@@ -75,18 +109,17 @@ const SEASON: SeasonEntry[] = [
     ],
     venueKeys: ["to", "cam"],
     venuesLabel: "Thousand Oaks · Camarillo",
-    conductor: "Conductor to be announced",
-    guests: "Guest artists to be announced",
-    program:
-      "Mozart paired with American voices (full program to be confirmed)",
+    conductor: "Michael Christie, conductor",
+    guests: "Angels Vocal Art · New West Symphony Chorus",
+    program: "Mozart: The Marriage of Figaro · American opera and musical theater",
     programList: [
-      "Mozart: orchestral work (TBC)",
-      "American composers: works to be announced",
+      "Mozart: Scenes and arias from The Marriage of Figaro",
+      "Bernstein: Selections from Candide",
+      "Gershwin: Selections from Porgy and Bess",
+      "Works by Sondheim, Glass, Barber, and more",
     ],
     blurb:
       "Mozart's clarity and grace share the stage with bold American voices in a program that bridges centuries.",
-    priceTiers: PRICE_TIERS,
-    tbc: true,
   },
   {
     slug: "bernstein-brahms-blues",
@@ -104,19 +137,17 @@ const SEASON: SeasonEntry[] = [
     ],
     venueKeys: ["to", "cam"],
     venuesLabel: "Thousand Oaks · Camarillo",
-    conductor: "Conductor to be announced",
-    guests: "Guest artists to be announced",
-    program:
-      "Bernstein and Brahms with a blues current running through (full program to be confirmed)",
+    conductor: "Michael Christie, conductor",
+    guests: "Tai Murray, violin",
+    program: "Bernstein: West Side Story Suite · Brahms: Symphony No. 1",
     programList: [
-      "Bernstein: orchestral work (TBC)",
-      "Brahms: orchestral work (TBC)",
-      "Blues-inflected works to be announced",
+      "Bernstein: West Side Story Suite for Violin and Orchestra",
+      "Handy: Saint Louis Blues",
+      "Ravel, arr. Miloradovic: Blues for string orchestra",
+      "Brahms: Symphony No. 1, Op. 68",
     ],
     blurb:
       "The symphonic swagger of Bernstein, the depth of Brahms, and the soul of the blues in one electric night.",
-    priceTiers: PRICE_TIERS,
-    tbc: true,
   },
   {
     slug: "beethoven-copland",
@@ -148,7 +179,6 @@ const SEASON: SeasonEntry[] = [
     ],
     blurb:
       "American optimism meets Beethoven's most dance-driven symphony in a season-opening celebration of the nation's 250th.",
-    priceTiers: PRICE_TIERS,
   },
   {
     slug: "symphony-goes-to-cirque",
@@ -181,7 +211,6 @@ const SEASON: SeasonEntry[] = [
     ],
     blurb:
       "Aerialists soar above the orchestra in a gravity-defying spectacle the whole family will remember.",
-    priceTiers: PRICE_TIERS,
   },
   {
     slug: "too-hot-to-handel",
@@ -213,7 +242,6 @@ const SEASON: SeasonEntry[] = [
     ],
     blurb:
       "Handel's Messiah reworked as jazz and gospel, with the New West Symphony Chorus, soprano Alfreda Burke, and tenor Rodrick Dixon.",
-    priceTiers: PRICE_TIERS,
   },
 
   /**
@@ -231,6 +259,10 @@ const SEASON: SeasonEntry[] = [
    * Tchaikovsky Violin Concerto as "Op. 64" — that opus is the Fifth Symphony's
    * and the concerto is Op. 35, so the opus is omitted here rather than
    * reproducing the typo.
+   *
+   * Titles and works follow that page as read on 2026-12-28. The slugs (and so
+   * the page addresses and poster files) keep their earlier names, so three
+   * slugs differ from their titles: star-wars, beethoven-in-havana, winter-wonderland.
    */
   {
     slug: "best-of-tchaikovsky",
@@ -264,7 +296,6 @@ const SEASON: SeasonEntry[] = [
     ],
     blurb:
       "Three ballets, five concertos, seven symphonies, ten operas. It's hard to pick a favorite. Michael Christie leads a grand tour through the popular works of one of music's most revered and prolific composers.",
-    priceTiers: PRICE_TIERS,
   },
   {
     slug: "chopin-second",
@@ -288,16 +319,15 @@ const SEASON: SeasonEntry[] = [
     venuesLabel: "Thousand Oaks · Camarillo",
     conductor: "Michael Christie, conductor",
     guests: "Andrew von Oeyen, piano",
-    program: "Chopin: Piano Concerto No. 2 · Beethoven: Symphony No. 2",
+    program: "Chopin: Piano Concerto No. 2, with music by Bacewicz, Lutosławski & Beethoven",
     programList: [
       "Chopin: Piano Concerto No. 2 in F Minor, Op. 21",
       "Bacewicz: Concerto for String Orchestra",
       "Lutosławski: Six Children's Songs",
-      "Beethoven: Symphony No. 2 in D Major, Op. 36",
+      "Beethoven: Symphony No. 2 in D Major, Op. 36 (third movement)",
     ],
     blurb:
       "Chopin's poetic Second Piano Concerto meets the early Beethoven symphony that spoke to his classical instincts, with internationally renowned, Malibu-based virtuoso Andrew von Oeyen at the piano and Polish masterworks in between.",
-    priceTiers: PRICE_TIERS,
   },
   {
     slug: "rossini-meets-beethoven",
@@ -320,22 +350,19 @@ const SEASON: SeasonEntry[] = [
     venueKeys: ["to", "cam"],
     venuesLabel: "Thousand Oaks · Camarillo",
     conductor: "Michael Christie, conductor",
-    guests: "New West Symphony Chorus",
-    program:
-      "Rossini: The Barber of Seville & William Tell · Beethoven: “Ode to Joy”",
+    program: "Rossini: The Barber of Seville & William Tell · Beethoven: Symphony No. 5",
     programList: [
       "Rossini: Overture to The Barber of Seville",
       "Rossini: Scenes from The Barber of Seville",
       "Rossini: Overture to William Tell",
-      "Beethoven: Symphony No. 9 in D Minor, Op. 125, IV (“Ode to Joy”)",
+      "Beethoven: Symphony No. 5",
     ],
     blurb:
-      "Two musical titans who admired each other from very different lives: one feted in grand palaces, the other working away in a leaking attic. Rossini's pinnacle overtures beside the immortal “Ode to Joy” finale of Beethoven's Ninth.",
-    priceTiers: PRICE_TIERS,
+      "Two musical titans who admired each other from very different lives: one feted in grand palaces, the other working away in a leaking attic. Rossini's pinnacle overtures beside Beethoven's Fifth Symphony.",
   },
   {
     slug: "star-wars",
-    title: "Star Wars",
+    title: "Music from Star Wars",
     series: "Masterpiece Series",
     tag: "Masterpiece",
     season: 2027,
@@ -360,11 +387,10 @@ const SEASON: SeasonEntry[] = [
     ],
     blurb:
       "It's hard to believe Star Wars premiered 50 years ago in 1977. Relive all nine episodes of the Skywalker saga in two hours of John Williams' Academy Award, BAFTA, Golden Globe, Grammy, and Saturn award-winning scores.",
-    priceTiers: PRICE_TIERS,
   },
   {
     slug: "beethoven-in-havana",
-    title: "Beethoven in Havana",
+    title: "Beethoven Seventh",
     series: "Masterpiece Series",
     tag: "Masterpiece",
     season: 2027,
@@ -394,11 +420,10 @@ const SEASON: SeasonEntry[] = [
     ],
     blurb:
       "Beethoven's joyful Seventh Symphony and a tribute to American military veterans, with Latin Grammy-nominated composer-pianist Joachim Horsley bringing Classical and Afro-Caribbean cultures together with utter delight.",
-    priceTiers: PRICE_TIERS,
   },
   {
     slug: "winter-wonderland",
-    title: "Winter Wonderland",
+    title: "Winter Spectacular",
     series: "Masterpiece Series",
     tag: "Holiday",
     season: 2027,
@@ -418,14 +443,13 @@ const SEASON: SeasonEntry[] = [
     venuesLabel: "Thousand Oaks · Camarillo",
     conductor: "Michael Christie, conductor",
     guests: "New West Symphony Chorus · Los Robles Children's Choir",
-    program: "Winter Spectacular: symphonic favorites meet holiday spirit",
+    program: "Symphonic favorites meet holiday spirit",
     programList: [
       "Winter-inspired symphonic favorites and holiday classics",
       "Featuring the New West Symphony Chorus and Los Robles Children's Choir",
     ],
     blurb:
       "An annual New West Symphony holiday favorite: winter-inspired symphonic favorites meet holiday spirit in a program to launch the season, featuring the New West Symphony Chorus and Los Robles Children's Choir.",
-    priceTiers: PRICE_TIERS,
   },
 ];
 
