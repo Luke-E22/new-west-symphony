@@ -22,7 +22,7 @@ export default function SupportPage() {
   return (
     <>
       {/* 1 — Split hero */}
-      <section className="section">
+      <section className="section support-hero">
         <div className="container split">
           <div>
             <div className="media-frame">

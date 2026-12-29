@@ -29,7 +29,7 @@ export default function VisitPage() {
   return (
     <>
       {/* 1 — Intro */}
-      <section className="section">
+      <section className="section section--intro">
         <div className="container">
           <SectionHeading
             as="h1"

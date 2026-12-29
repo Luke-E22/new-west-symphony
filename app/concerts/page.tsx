@@ -52,9 +52,13 @@ export default function ConcertsPage() {
 
       <ConcertTabs active="concerts" />
 
-      {/* 2 — Membership upsell */}
-      <section className="section">
-        <div className="container">
+      {/* 2 — Venue filter + Upcoming / Past poster galleries. The concerts come
+          first; the membership note sits between upcoming and past. */}
+      <VenueFilter
+        upcoming={upcoming}
+        past={past}
+        programSlugs={concertSlugs().filter(hasProgramDocs)}
+        afterUpcoming={
           <div className="upsell">
             <span className="medallion" aria-hidden="true">
               ♪
@@ -78,11 +82,8 @@ export default function ConcertsPage() {
               </Button>
             </div>
           </div>
-        </div>
-      </section>
-
-      {/* 3 — Venue filter + Upcoming / Past poster galleries */}
-      <VenueFilter upcoming={upcoming} past={past} programSlugs={concertSlugs().filter(hasProgramDocs)} />
+        }
+      />
     </>
   );
 }
