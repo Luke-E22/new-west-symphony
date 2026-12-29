@@ -29,17 +29,20 @@ export const VENUE_PRICES: Record<VenueKey, PriceTier[]> = {
 /** When VENUE_PRICES was last read from the ticket sites. */
 export const PRICES_AS_OF = "December 2026";
 
-/** "$56.60": cents only when there are any. */
+/**
+ * A "from" price in whole dollars: $56.60 reads "$57". The exact prices stay
+ * in the section list (VENUE_PRICES).
+ */
 function dollars(amount: number): string {
-  return `$${Number.isInteger(amount) ? amount : amount.toFixed(2)}`;
+  return `$${Math.round(amount)}`;
 }
 
-/** The lowest price at a venue as a label, e.g. "$47". */
+/** The lowest price at a venue as a whole-dollar label, e.g. "$47". */
 export function venueFromPrice(key: VenueKey): string {
   return dollars(Math.min(...VENUE_PRICES[key].map((t) => t.amount)));
 }
 
-/** The lowest price across a concert's venues, e.g. "$47". */
+/** The lowest price across a concert's venues, in whole dollars, e.g. "$47". */
 export function concertFromPrice(concert: Concert): string {
   return dollars(
     Math.min(...concert.venueKeys.flatMap((k) => VENUE_PRICES[k].map((t) => t.amount))),
