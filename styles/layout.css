@@ -148,7 +148,7 @@
 
 /* Buy Tickets (the lowest-priority action) only appears when the bar is wide
    enough for all three; below that, Become a Member + Donate stay visible. */
-@media (max-width: 1399px) {
+@media (max-width: 1279px) {
   .site-header__actions .action--buy {
     display: none;
   }
@@ -157,6 +157,44 @@
 @media (min-width: 1221px) and (max-width: 1520px) {
   .site-header__bar {
     padding-inline: var(--space-5);
+  }
+}
+/* Laptops (1221 to 1399px): tighter spacing, same type size, so the five menus
+   and all three actions, Buy Tickets included, fit from 1280px up. */
+@media (min-width: 1221px) and (max-width: 1399px) {
+  .site-header__bar {
+    padding-inline: var(--space-4);
+  }
+  .site-nav__list {
+    gap: 12px;
+  }
+  .site-nav__link {
+    letter-spacing: 0.03em;
+  }
+  .site-header__actions .btn {
+    padding-inline: var(--space-3);
+    letter-spacing: 0.02em;
+  }
+}
+/* The narrowest laptops that still show all three actions (1280 to 1329px). */
+@media (min-width: 1280px) and (max-width: 1329px) {
+  .brand-lockup {
+    gap: 10px;
+  }
+  .site-nav__list {
+    gap: 10px;
+  }
+  .site-nav__link {
+    letter-spacing: 0.02em;
+  }
+  .site-nav__trigger {
+    gap: 4px;
+  }
+  .site-header__actions {
+    gap: 6px;
+  }
+  .site-header__actions .btn {
+    padding-inline: 10px;
   }
 }
 /* Collapse the nav to a hamburger before the nav + buttons would crowd
