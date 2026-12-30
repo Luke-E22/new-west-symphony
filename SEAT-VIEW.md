@@ -43,6 +43,13 @@ feed: it goes out of date until somebody reads the seats again and copies both h
 - Live numbers need a small route on this site that asks the ticket system; the pages have
   a hook for it.
 
+## Text size
+
+The audience is older, so the pages follow the site's text sizes: text 18px, small print and
+labels 16px, nothing under 14px. Phones on their side and the smallest phones use 16 and 14.
+The sizes live in the seat view's project (`app/styles/tokens.css`, `--size-text` and
+`--size-small`), not in this site's styles.
+
 ## When the season changes
 
 Concert dates, prices and ticket links live in the seat view's project, not in
