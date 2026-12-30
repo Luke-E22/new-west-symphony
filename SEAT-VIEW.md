@@ -43,6 +43,15 @@ feed: it goes out of date until somebody reads the seats again and copies both h
 - Live numbers need a small route on this site that asks the ticket system; the pages have
   a hook for it.
 
+## The short tour
+
+On a first visit a three-step tour opens by itself on the first page of either hall: how many
+tickets, which section, and that the view can be seen before buying. Visitors can skip it, and
+it shows once per browser (it keeps `seatview-tour` in localStorage, shared by both halls).
+"About" has "Show the short tour" to see it again. It is switched on by `data-tour="first"` on
+`<html>` in each hall's `index.html`, which `tools/make-web.mjs` writes; take the attribute away
+and the tour only opens from "About". Phones on their side and very small windows have no tour.
+
 ## Text size
 
 The audience is older, so the pages follow the site's text sizes: text 18px, small print and
