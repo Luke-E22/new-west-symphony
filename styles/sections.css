@@ -103,7 +103,7 @@
   right: var(--space-5);
   bottom: var(--space-4);
   z-index: 2;
-  font: 400 italic 13px/1.4 var(--font-display);
+  font: 400 italic 15px/1.4 var(--font-display);
   color: rgba(243, 239, 230, 0.7);
 }
 .hero__banner-title {
@@ -248,6 +248,36 @@
   font: var(--type-body-s);
   color: var(--text-on-dark-muted);
 }
+/* Home page membership panel: the three facts are sized to the panel, for an
+   audience that reads large type more comfortably. */
+.feature-panel .stat-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-5);
+}
+.feature-panel .stat__num {
+  font-size: clamp(2.75rem, 4.6vw, 4rem);
+}
+.feature-panel .stat__label {
+  font: var(--type-body-m);
+}
+@media (max-width: 640px) {
+  .feature-panel__body {
+    padding: var(--space-7) var(--space-5);
+  }
+  .feature-panel .stat-row {
+    grid-template-columns: 1fr;
+    gap: var(--space-4);
+  }
+  .feature-panel .stat {
+    flex-direction: row;
+    align-items: baseline;
+    gap: var(--space-4);
+  }
+  .feature-panel .stat__num {
+    min-width: 2em;
+  }
+}
 .stat-cards {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -295,7 +325,7 @@
   background: var(--surface-band);
   color: var(--nws-navy);
   border: var(--border-hairline) solid var(--border-default);
-  font: 600 12.5px/1 var(--font-sans);
+  font: 600 14.5px/1 var(--font-sans);
   letter-spacing: 0.04em;
   padding: 9px 16px;
   border-radius: var(--radius-pill);
@@ -374,13 +404,34 @@
   border: var(--border-hairline) solid var(--border-default);
   border-radius: var(--radius-pill);
   padding: 10px 20px;
-  font: 600 12.5px/1 var(--font-sans);
+  font: 600 14.5px/1 var(--font-sans);
   letter-spacing: 0.04em;
   cursor: pointer;
   background: var(--surface-card);
   color: var(--nws-navy);
   transition: all var(--duration-base) var(--ease-standard);
   min-height: 44px;
+}
+/* Phones: the three venue chips stay on one row at the larger type size. */
+@media (max-width: 640px) {
+  .filter-bar__inner {
+    gap: var(--space-2);
+  }
+  .filter-chip {
+    padding: 10px 12px;
+    font-size: 14px;
+    letter-spacing: 0.02em;
+  }
+  /* The count stays for screen readers; on a phone it would push the third
+     chip onto a second row. */
+  .filter-count {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
 }
 .filter-chip:hover:not([aria-pressed="true"]) {
   border-color: var(--nws-navy);
@@ -670,8 +721,15 @@
   flex-direction: column;
   align-items: stretch;
 }
+/* Two city names share a phone's width: tighter sides keep each on one line. */
+.buy-bar__actions .btn {
+  padding-inline: var(--space-2);
+  font-size: 16px;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
 .buy-bar__price {
-  font: 600 16px/1 var(--font-display);
+  font: 600 19px/1 var(--font-display);
   color: var(--nws-navy);
 }
 .buy-bar__hint {
@@ -903,7 +961,7 @@
   border: 0;
   border-radius: var(--radius-pill);
   padding: 11px 0;
-  font: 600 13px/1 var(--font-sans);
+  font: 600 15px/1 var(--font-sans);
   letter-spacing: 0.04em;
   cursor: pointer;
   background: transparent;
@@ -1502,6 +1560,10 @@
   color: var(--text-strong);
   margin: var(--space-6) 0 var(--space-3);
 }
+.policy__p a,
+.policy__list a {
+  overflow-wrap: anywhere;
+}
 .policy__p {
   font: var(--type-body-m);
   color: var(--text-body);
@@ -1635,6 +1697,9 @@
   gap: var(--space-3);
   font: var(--type-body-l);
 }
+.press-contact a {
+  overflow-wrap: anywhere;
+}
 .press-contact span {
   color: var(--text-muted);
 }
@@ -1683,7 +1748,7 @@
 }
 .campaign-band__cta {
   margin-left: auto;
-  font: 600 0.875rem/1 var(--font-sans);
+  font: 600 1rem/1 var(--font-sans);
   letter-spacing: var(--tracking-wide);
   text-transform: uppercase;
   color: var(--nws-gold-bright);
@@ -1735,7 +1800,7 @@
   display: inline-flex;
   align-items: center;
   min-height: 36px;
-  font: 600 0.8125rem/1 var(--font-sans);
+  font: 600 1.0625rem/1 var(--font-sans);
   letter-spacing: var(--tracking-wide);
   text-transform: uppercase;
   color: var(--text-accent);
@@ -1966,7 +2031,7 @@
   border: 0;
   background: none;
   cursor: pointer;
-  font: 600 0.9375rem/1 var(--font-sans);
+  font: 600 1.0625rem/1 var(--font-sans);
   color: var(--text-accent);
 }
 .bio-toggle:hover {
@@ -2044,7 +2109,7 @@
   border-bottom: 0;
 }
 .series-card__date {
-  font: 600 0.8125rem/1.4 var(--font-sans);
+  font: 600 0.9375rem/1.4 var(--font-sans);
   color: var(--text-accent);
 }
 .series-card__dates a {
@@ -2059,7 +2124,7 @@
   padding: var(--space-2) var(--space-5) var(--space-5);
 }
 .series-card__soon {
-  font: 600 0.8125rem/1.3 var(--font-sans);
+  font: 600 0.9375rem/1.3 var(--font-sans);
   letter-spacing: var(--tracking-wide);
   text-transform: uppercase;
   color: var(--text-accent);
@@ -2180,7 +2245,7 @@
   .compare__table td::before {
     content: attr(data-label);
     display: block;
-    font: 600 0.8125rem/1.4 var(--font-sans);
+    font: 600 0.9375rem/1.4 var(--font-sans);
     color: var(--nws-navy);
     margin-bottom: 2px;
   }
@@ -2200,13 +2265,22 @@
   display: inline-flex;
   align-items: center;
   min-height: 52px;
-  font: 600 13px/1 var(--font-sans);
+  font: 600 15px/1 var(--font-sans);
   letter-spacing: 0.06em;
   text-transform: uppercase;
   white-space: nowrap;
   color: var(--text-muted);
   text-decoration: none;
   border-bottom: var(--border-thick) solid transparent;
+}
+@media (max-width: 400px) {
+  .page-tabs__inner {
+    gap: var(--space-4);
+  }
+  .page-tabs__link {
+    font-size: 14px;
+    letter-spacing: 0.04em;
+  }
 }
 .page-tabs__link:hover {
   color: var(--text-strong);
@@ -2253,7 +2327,7 @@
 /* Primary phone action for an older audience: keep the full 44px target. */
 .add-cal .btn--link {
   min-height: 44px;
-  font: 600 13px/1.2 var(--font-sans);
+  font: 600 15px/1.2 var(--font-sans);
 }
 
 /* Every concert at once, on the calendar page. */
@@ -2327,7 +2401,7 @@
   flex-wrap: wrap;
   gap: var(--space-5);
   margin-top: var(--space-6);
-  font: 600 14px/1.4 var(--font-sans);
+  font: 600 16px/1.4 var(--font-sans);
 }
 .program-note {
   margin-top: var(--space-7);
@@ -2408,7 +2482,7 @@
   border-bottom: 0;
 }
 .past-events__date {
-  font: 600 0.8125rem/1.4 var(--font-sans);
+  font: 600 0.9375rem/1.4 var(--font-sans);
   color: var(--text-accent);
 }
 .past-events__title {
@@ -2480,4 +2554,10 @@
   font: var(--type-caption);
   font-style: italic;
   color: var(--text-muted);
+}
+
+/* Narrow ticket panel, long labels ("Buy for Thousand Oaks"): tighter sides keep
+   each button on one line at the larger type size. */
+.ticket-panel .btn {
+  padding-inline: var(--space-3);
 }

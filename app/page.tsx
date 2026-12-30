@@ -252,7 +252,8 @@ export default function HomePage() {
                 </Button>
               </div>
               <Link href="/subscriptions" className="quiet-link quiet-link--on-dark">
-                Want the same seats at every concert? See subscriptions →
+                Want the same seats at every concert? See{" "}
+                <span style={{ whiteSpace: "nowrap" }}>subscriptions →</span>
               </Link>
             </div>
             <div className="feature-panel__media">
