@@ -130,13 +130,11 @@ export default function SponsorsPage() {
             title="Become a sponsor"
             subtitle="We tailor every sponsorship, from recognition in the concert program to premium seats, rehearsal invitations, and time with the conductor and guest artists."
           />
-          <div className="grid grid-2 mt-6">
+          <div className="grid grid-2 mt-6 sponsor-levels">
             {SPONSORSHIP_LEVELS.map((group) => (
               <Card key={group.title} padding="var(--space-6)">
-                <h3 style={{ font: "var(--type-h3)", color: "var(--text-strong)", margin: 0 }}>
-                  {group.title}
-                </h3>
-                <ul className="price-list">
+                <h3 className="sponsor-levels__title">{group.title}</h3>
+                <ul className="price-list price-list--tiers">
                   {group.levels.map((level) => (
                     <li key={level.name}>
                       <span>{level.name}</span>
