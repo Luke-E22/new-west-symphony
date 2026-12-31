@@ -2556,6 +2556,56 @@
   color: var(--text-muted);
 }
 
+/* Sponsors page at reading size for an older audience: the tier labels above
+   each group of names, the names, and the "Become a sponsor" levels. */
+.sponsor-groups .minilabel {
+  font-size: 1.0625rem;
+  letter-spacing: 0.1em;
+}
+.sponsor-list {
+  font-size: 1.25rem;
+}
+.sponsor-list--featured {
+  font-size: 1.875rem;
+}
+.sponsor-list__note {
+  font-size: 1rem;
+}
+.sponsor-jump .filter-chip {
+  font-size: 1rem;
+}
+#become .section-heading__subtitle {
+  font-size: 1.375rem;
+}
+.sponsor-levels__title {
+  font: 600 2rem/1.15 var(--font-display);
+  color: var(--text-strong);
+  margin: 0;
+}
+.price-list--tiers li {
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-4);
+  padding: var(--space-4) 0;
+  font: 500 1.375rem/1.3 var(--font-body);
+  color: var(--text-strong);
+}
+.price-list--tiers .price {
+  font-size: 2rem;
+  margin-inline-start: auto;
+}
+@media (max-width: 640px) {
+  .sponsor-levels__title {
+    font-size: 1.75rem;
+  }
+  .price-list--tiers li {
+    font-size: 1.25rem;
+  }
+  .price-list--tiers .price {
+    font-size: 1.75rem;
+  }
+}
+
 /* Narrow ticket panel, long labels ("Buy for Thousand Oaks"): tighter sides keep
    each button on one line at the larger type size. */
 .ticket-panel .btn {
